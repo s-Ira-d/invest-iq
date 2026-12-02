@@ -1,0 +1,79 @@
+import { useState } from "react";
+
+import {
+  Logo,
+  LogoText,
+  HeaderContainer,
+  UserInfo,
+  UserAvatar,
+  UserName,
+  HeaderDivider,
+  LogoutButton,
+  LogoutModalOverlay,
+  LogoutModal,
+  LogoutModalTitle,
+  LogoutModalActions,
+  LogoutConfirmButton,
+  LogoutCancelButton,
+  LogoutCloseButton,
+} from "./Header.styled";
+
+import logo from "../../assets/logo.png";
+import { useAuth } from "../../context/AuthContext";
+import { toast } from "react-toastify";
+
+const Header = () => {
+  const { user, logout } = useAuth();
+  const [isLogoutOpen, setIsLogoutOpen] = useState(false);
+
+  const handleConfirmLogout = () => {
+    logout();
+    setIsLogoutOpen(false);
+    toast.success("ви успішно вийшли з акаунта");
+  };
+
+  return (
+    <HeaderContainer>
+      <Logo src={logo} alt="InvestIQ logo" />
+      <LogoText>INVESTIQ</LogoText>
+
+      {user && (
+        <UserInfo>
+          <UserAvatar>{user.name.charAt(0).toUpperCase()}</UserAvatar>
+
+          <UserName>{user.name}</UserName>
+
+          <HeaderDivider />
+
+          <LogoutButton onClick={() => setIsLogoutOpen(true)}>
+            Вийти
+          </LogoutButton>
+        </UserInfo>
+      )}
+
+      {isLogoutOpen && (
+        <LogoutModalOverlay>
+          <LogoutModal>
+            <LogoutCloseButton onClick={() => setIsLogoutOpen(false)}>
+              ×
+            </LogoutCloseButton>
+
+            <LogoutModalTitle>Ви дійсно хочете вийти?</LogoutModalTitle>
+
+            <LogoutModalActions>
+              <LogoutConfirmButton onClick={handleConfirmLogout}>
+                ТАК
+              </LogoutConfirmButton>
+
+              <LogoutCancelButton onClick={() => setIsLogoutOpen(false)}>
+                НІ
+              </LogoutCancelButton>
+            </LogoutModalActions>
+          </LogoutModal>
+        </LogoutModalOverlay>
+      )}
+    </HeaderContainer>
+  );
+};
+
+export default Header;
