@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { HashRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home/Home";
 import Transactions from "./pages/Transactions/Transactions";
 import Report from "./pages/Report/Report";
@@ -9,7 +9,7 @@ import "react-toastify/dist/ReactToastify.css";
 function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
+      <HashRouter>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/transactions" element={<Transactions />} />
@@ -17,7 +17,7 @@ function App() {
         </Routes>
 
         <ToastContainer position="top-right" autoClose={3000} theme="light" />
-      </BrowserRouter>
+      </HashRouter>
     </AuthProvider>
   );
 }
