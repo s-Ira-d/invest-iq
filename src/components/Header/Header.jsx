@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import { useNavigate } from "react-router-dom";
 import {
   Logo,
   LogoText,
@@ -17,7 +17,6 @@ import {
   LogoutCancelButton,
   LogoutCloseButton,
 } from "./Header.styled";
-
 import logo from "../../assets/logo.png";
 import { useAuth } from "../../context/AuthContext";
 import { toast } from "react-toastify";
@@ -25,11 +24,13 @@ import { toast } from "react-toastify";
 const Header = () => {
   const { user, logout } = useAuth();
   const [isLogoutOpen, setIsLogoutOpen] = useState(false);
+  const navigate = useNavigate();
 
   const handleConfirmLogout = () => {
     logout();
     setIsLogoutOpen(false);
     toast.success("ви успішно вийшли з акаунта");
+    navigate("/");
   };
 
   return (

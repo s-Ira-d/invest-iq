@@ -33,6 +33,7 @@ import image1 from "../../assets/Rectangle 52.png";
 import image2 from "../../assets/Rectangle 53.png";
 import image3 from "../../assets/Rectangle 54.png";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 
 const Home = () => {
@@ -44,6 +45,7 @@ const Home = () => {
   const { register, login } = useAuth();
   const [loginError, setLoginError] = useState("");
   const [registerError, setRegisterError] = useState("");
+  const navigate = useNavigate();
 
   const handleOpenRegister = () => {
     const newErrors = {};
@@ -74,6 +76,7 @@ const Home = () => {
     try {
       login(email.trim(), password);
       setLoginError("");
+      navigate("/transactions");
     } catch (error) {
       setLoginError(error.message);
     }
@@ -87,6 +90,7 @@ const Home = () => {
 
     try {
       register(name.trim(), email.trim(), password);
+      navigate("/transactions");
 
       setIsRegisterOpen(false);
       setName("");
