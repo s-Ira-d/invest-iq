@@ -108,7 +108,7 @@ const Home = () => {
       <Header />
 
       <HeroSection>
-        <HeroImage src={image1} alt="" $top={146.32} $left={10} $rotate={0} />
+        {/* <HeroImage src={image1} alt="" $top={146.32} $left={10} $rotate={0} />
         <HeroImage
           src={image1}
           alt=""
@@ -168,7 +168,7 @@ const Home = () => {
           $top={654}
           $left={230}
           $rotate={-22.57}
-        />
+        /> */}
 
         <HeroShadow $width={91} $top={782} $left={230} />
         <HeroShadow $width={88} $top={766} $left={340} />

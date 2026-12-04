@@ -4,7 +4,7 @@ const Report = () => {
   return (
     <>
       <Header />
-      <h1>Звіт</h1>
+      <h1>сторінка</h1>
     </>
   );
 };
