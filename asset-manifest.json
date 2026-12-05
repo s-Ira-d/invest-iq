@@ -1,14 +1,14 @@
 {
   "files": {
     "main.css": "/invest-iq/static/css/main.0e4ba9e8.css",
-    "main.js": "/invest-iq/static/js/main.9adb9a12.js",
+    "main.js": "/invest-iq/static/js/main.07db136e.js",
     "static/media/Rectangle 54.png": "/invest-iq/static/media/Rectangle 54.0df0f8abf4fc1459ccc1.png",
     "index.html": "/invest-iq/index.html",
     "main.0e4ba9e8.css.map": "/invest-iq/static/css/main.0e4ba9e8.css.map",
-    "main.9adb9a12.js.map": "/invest-iq/static/js/main.9adb9a12.js.map"
+    "main.07db136e.js.map": "/invest-iq/static/js/main.07db136e.js.map"
   },
   "entrypoints": [
     "static/css/main.0e4ba9e8.css",
-    "static/js/main.9adb9a12.js"
+    "static/js/main.07db136e.js"
   ]
 }
