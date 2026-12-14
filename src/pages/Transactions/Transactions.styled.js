@@ -439,7 +439,7 @@ export const SummaryAmount = styled.div`
 `;
 
 export const IncomeRowAmount = styled(RowAmount)`
-  color: #24b04b;
+  color: #407946;
 `;
 
 export const BalanceLabel = styled.div`

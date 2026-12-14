@@ -52,10 +52,14 @@ const Home = () => {
 
     if (!email.trim()) {
       newErrors.email = "це обов'язкове поле";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      newErrors.email = "введіть коректну електронну пошту";
     }
 
     if (!password.trim()) {
       newErrors.password = "це обов'язкове поле";
+    } else if (password.length < 6) {
+      newErrors.password = "пароль має містити щонайменше 6 символів";
     }
 
     setErrors(newErrors);
@@ -203,9 +207,7 @@ const Home = () => {
             }}
           />
 
-          {errors.email && (
-            <ErrorText $top={296}>це обов'язкове поле</ErrorText>
-          )}
+          {errors.email && <ErrorText $top={296}>{errors.email}</ErrorText>}
 
           <PasswordLabel>Пароль:</PasswordLabel>
 
@@ -220,7 +222,7 @@ const Home = () => {
           />
 
           {errors.password && (
-            <ErrorText $top={402}>це обов'язкове поле</ErrorText>
+            <ErrorText $top={402}>{errors.password}</ErrorText>
           )}
 
           <LoginButton onClick={handleLogin}>УВІЙТИ</LoginButton>
