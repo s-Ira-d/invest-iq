@@ -93,7 +93,7 @@ export const FieldsContainer = styled.div`
   border-radius: 16px 16px 16px 0;
 `;
 
-export const DescriptionField = styled.div`
+export const DescriptionField = styled.input`
   position: absolute;
   top: 0;
   left: 0;
@@ -105,11 +105,20 @@ export const DescriptionField = styled.div`
   display: flex;
   align-items: center;
 
+  border: none;
+  outline: none;
+  background: transparent;
+
   font-family: "Roboto", sans-serif;
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0.24px;
-  color: #c7ccdc;
+  color: #52555f;
+
+  &::placeholder {
+    color: #c7ccdc;
+    opacity: 1;
+  }
 `;
 
 export const CategoryField = styled.div`
@@ -128,10 +137,12 @@ export const CategoryField = styled.div`
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0.24px;
-  color: #c7ccdc;
+  color: ${({ $selected }) => ($selected ? "#52555f" : "#c7ccdc")};
+
+  cursor: pointer;
 `;
 
-export const AmountField = styled.div`
+export const AmountField = styled.input`
   position: absolute;
   top: 0;
   left: 525px;
@@ -143,11 +154,20 @@ export const AmountField = styled.div`
   display: flex;
   align-items: center;
 
+  border: none;
+  outline: none;
+  background: transparent;
+
   font-family: "Roboto", sans-serif;
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0.24px;
-  color: #c7ccdc;
+  color: #52555f;
+
+  &::placeholder {
+    color: #c7ccdc;
+    opacity: 1;
+  }
 `;
 
 export const CategoryArrow = styled.div`
@@ -161,7 +181,48 @@ export const CategoryArrow = styled.div`
   border-right: 2px solid #c7ccdc;
   border-bottom: 2px solid #c7ccdc;
 
-  transform: translateY(-50%) rotate(45deg);
+  transform: translateY(-50%)
+    rotate(${({ $open }) => ($open ? "225deg" : "45deg")});
+  cursor: pointer;
+  z-index: 2;
+`;
+
+export const CategoryDropdown = styled.div`
+  position: absolute;
+  top: 44px;
+  left: 289px;
+  width: 188px;
+  max-height: 220px;
+  overflow-y: auto;
+  box-sizing: border-box;
+
+  background-color: #ffffff;
+  border: 2px solid #f5f6fb;
+  border-radius: 0 0 12px 12px;
+
+  z-index: 20;
+`;
+
+export const CategoryOption = styled.div`
+  width: 100%;
+  min-height: 34px;
+  box-sizing: border-box;
+  padding: 0 18px;
+
+  display: flex;
+  align-items: center;
+
+  font-family: "Roboto", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.24px;
+  color: #52555f;
+
+  cursor: pointer;
+
+  &:hover {
+    background-color: #f5f6fb;
+  }
 `;
 
 export const CalculatorIcon = styled.img`
@@ -243,6 +304,35 @@ export const TableHeader = styled.div`
   border-radius: 16px 16px 0 0;
 `;
 
+export const TableRowsContainer = styled.div`
+  position: absolute;
+  top: 174px;
+  left: 20px;
+
+  width: 760px;
+  height: 360px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: #ff751d;
+    border-radius: 10px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background-color: #f5f6fb;
+    border-radius: 10px;
+  }
+
+  scrollbar-color: #ff751d #f5f6fb;
+  scrollbar-width: thin;
+`;
+
 const TableTitle = styled.div`
   position: absolute;
   top: 0;
@@ -275,10 +365,11 @@ export const AmountTitle = styled(TableTitle)`
 `;
 
 export const TableRow = styled.div`
-  position: absolute;
+  position: relative;
+  flex: 0 0 40px;
+
   width: 760px;
   height: 40px;
-  left: 20px;
   box-sizing: border-box;
   background-color: #ffffff;
 

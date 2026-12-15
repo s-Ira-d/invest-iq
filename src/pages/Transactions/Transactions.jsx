@@ -92,7 +92,11 @@ const Transactions = () => {
             ДОХІД
           </IncomeTab>
 
-          {activeTab === "expenses" ? <ExpensesForm /> : <IncomeForm />}
+          {activeTab === "expenses" ? (
+            <ExpensesForm balance={balance} setBalance={setBalance} />
+          ) : (
+            <IncomeForm balance={balance} setBalance={setBalance} />
+          )}
         </TransactionsCard>
       </HeroSection>
     </HomeContainer>

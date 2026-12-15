@@ -12,6 +12,7 @@ import {
   EnterButton,
   ClearButton,
   TableHeader,
+  TableRowsContainer,
   DateTitle,
   DescriptionTitle,
   CategoryTitle,
@@ -27,30 +28,214 @@ import {
   SummaryRow,
   SummaryMonth,
   SummaryAmount,
+  CategoryDropdown,
+  CategoryOption,
 } from "./Transactions.styled";
-
+import { useState, useRef, useEffect } from "react";
 import calendar from "../../assets/calendar.png";
 import calculator from "../../assets/calculator.png";
 import deleteIcon from "../../assets/delete 2.png";
+const getTodayDate = () => {
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0");
 
-const ExpensesForm = () => {
+  return `${year}-${month}-${day}`;
+};
+
+const months = [
+  "СІЧЕНЬ",
+  "ЛЮТИЙ",
+  "БЕРЕЗЕНЬ",
+  "КВІТЕНЬ",
+  "ТРАВЕНЬ",
+  "ЧЕРВЕНЬ",
+  "ЛИПЕНЬ",
+  "СЕРПЕНЬ",
+  "ВЕРЕСЕНЬ",
+  "ЖОВТЕНЬ",
+  "ЛИСТОПАД",
+  "ГРУДЕНЬ",
+];
+
+const ExpensesForm = ({ balance, setBalance }) => {
+  const [amount, setAmount] = useState("");
+  const [description, setDescription] = useState("");
+  const [selectedDate, setSelectedDate] = useState(getTodayDate);
+  const [expenses, setExpenses] = useState(() => {
+    const savedExpenses = localStorage.getItem("expenses");
+    return savedExpenses ? JSON.parse(savedExpenses) : [];
+  });
+  useEffect(() => {
+    localStorage.setItem("expenses", JSON.stringify(expenses));
+  }, [expenses]);
+  const dateInputRef = useRef(null);
+
+  const formattedDate = new Date(`${selectedDate}T00:00:00`).toLocaleDateString(
+    "uk-UA",
+  );
+  const [selectedCategory, setSelectedCategory] = useState("");
+  const [isCategoryOpen, setIsCategoryOpen] = useState(false);
+
+  const today = new Date();
+
+  const monthlyExpenses = Array.from({ length: 6 }, (_, index) => {
+    const date = new Date(today.getFullYear(), today.getMonth() - index, 1);
+
+    const monthIndex = date.getMonth();
+    const year = date.getFullYear();
+
+    const total = expenses.reduce((sum, expense) => {
+      const [day, expenseMonth, expenseYear] = expense.date.split(".");
+
+      if (
+        Number(expenseMonth) === monthIndex + 1 &&
+        Number(expenseYear) === year
+      ) {
+        return sum + Number(expense.amount);
+      }
+
+      return sum;
+    }, 0);
+
+    return {
+      month: months[monthIndex],
+      amount: total,
+    };
+  });
+
+  const categories = [
+    "Транспорт",
+    "Продукти",
+    "Здоров'я",
+    "Алкоголь",
+    "Розваги",
+    "Все для дому",
+    "Техніка",
+    "Комуналка, зв'язок",
+    "Спорт, хобі",
+    "Навчання",
+    "Інше",
+  ];
+
+  const toggleCategory = () => {
+    setIsCategoryOpen((prev) => !prev);
+  };
+
+  const handleAddExpense = () => {
+    const normalizedAmount = amount.trim().replace(",", ".");
+
+    if (
+      !description.trim() ||
+      !selectedCategory ||
+      !normalizedAmount ||
+      !/^\d+(\.\d{1,2})?$/.test(normalizedAmount) ||
+      Number(normalizedAmount) <= 0
+    ) {
+      return;
+    }
+
+    const newExpense = {
+      id: Date.now(),
+      date: formattedDate,
+      description: description.trim(),
+      category: selectedCategory,
+      amount: Number(normalizedAmount),
+    };
+
+    setExpenses((prev) => [...prev, newExpense]);
+    const currentBalance = Number(String(balance).trim().replace(",", "."));
+    const updatedBalance = currentBalance - Number(normalizedAmount);
+
+    const newBalance = updatedBalance.toFixed(2);
+
+    setBalance(newBalance);
+    localStorage.setItem("balance", newBalance);
+
+    setDescription("");
+    setSelectedCategory("");
+    setAmount("");
+    setSelectedDate(getTodayDate());
+    setIsCategoryOpen(false);
+  };
+
+  const handleClear = () => {
+    setExpenses([]);
+  };
+
+  const handleDeleteExpense = (id) => {
+    setExpenses((prev) => prev.filter((expense) => expense.id !== id));
+  };
   return (
     <>
-      <DateIcon src={calendar} alt="календар" />
-      <DateText>21.11.2019</DateText>
+      <DateIcon
+        src={calendar}
+        alt="календар"
+        onClick={() => dateInputRef.current?.showPicker()}
+      />
+
+      <DateText>{formattedDate}</DateText>
+
+      <input
+        ref={dateInputRef}
+        type="date"
+        value={selectedDate}
+        onChange={(e) => setSelectedDate(e.target.value)}
+        style={{
+          position: "absolute",
+          width: "1px",
+          height: "1px",
+          opacity: 0,
+          pointerEvents: "none",
+        }}
+      />
 
       <FieldsContainer>
-        <DescriptionField>Опис товару</DescriptionField>
+        <DescriptionField
+          type="text"
+          placeholder="Опис товару"
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+        />
         <FirstDivider />
-        <CategoryField>Категорія товару</CategoryField>
-        <CategoryArrow />
+        <CategoryField
+          $selected={Boolean(selectedCategory)}
+          onClick={toggleCategory}
+        >
+          {selectedCategory || "Категорія товару"}
+        </CategoryField>
+
+        <CategoryArrow $open={isCategoryOpen} onClick={toggleCategory} />
+
+        {isCategoryOpen && (
+          <CategoryDropdown>
+            {categories.map((category) => (
+              <CategoryOption
+                key={category}
+                onClick={() => {
+                  setSelectedCategory(category);
+                  setIsCategoryOpen(false);
+                }}
+              >
+                {category}
+              </CategoryOption>
+            ))}
+          </CategoryDropdown>
+        )}
         <SecondDivider />
-        <AmountField>0,00</AmountField>
+        <AmountField
+          type="text"
+          inputMode="decimal"
+          placeholder="0,00"
+          value={amount}
+          onChange={(e) => setAmount(e.target.value)}
+        />
         <CalculatorIcon src={calculator} alt="калькулятор" />
       </FieldsContainer>
 
-      <EnterButton>ВВЕСТИ</EnterButton>
-      <ClearButton>ОЧИСТИТИ</ClearButton>
+      <EnterButton onClick={handleAddExpense}>ВВЕСТИ</EnterButton>
+      <ClearButton onClick={handleClear}>ОЧИСТИТИ</ClearButton>
 
       <TableHeader>
         <DateTitle>ДАТА</DateTitle>
@@ -59,92 +244,49 @@ const ExpensesForm = () => {
         <AmountTitle>СУМА</AmountTitle>
       </TableHeader>
 
-      {[172, 212, 252, 292, 332, 372, 412, 452, 492].map((top, index) => (
-        <TableRow key={index} style={{ top: `${top}px` }}>
-          <RowDate>
-            {
-              [
-                "21.11.2019",
-                "22.11.2019",
-                "23.11.2019",
-                "24.11.2019",
-                "25.11.2019",
-                "26.11.2019",
-                "27.11.2019",
-                "28.11.2019",
-                "29.11.2019",
-              ][index]
-            }
-          </RowDate>
+      <TableRowsContainer>
+        {Array.from({ length: Math.max(9, expenses.length) }).map(
+          (_, index) => {
+            const expense = expenses[index];
 
-          <RowDescription>
-            {
-              [
-                "Продукти",
-                "Кава",
-                "Обід",
-                "Таксі",
-                "Покупки",
-                "Книги",
-                "Кіно",
-                "Подарунок",
-                "Транспорт",
-              ][index]
-            }
-          </RowDescription>
+            return (
+              <TableRow key={expense?.id || `empty-${index}`}>
+                {expense && (
+                  <>
+                    <RowDate>{expense.date}</RowDate>
 
-          <RowCategory>
-            {
-              [
-                "Продукти",
-                "Кафе",
-                "Розваги",
-                "Транспорт",
-                "Одяг",
-                "Навчання",
-                "Здоров'я",
-                "Подарунки",
-                "Інше",
-              ][index]
-            }
-          </RowCategory>
+                    <RowDescription>{expense.description}</RowDescription>
 
-          <RowAmount>
-            {
-              [
-                "-250,00",
-                "-80,00",
-                "-120,00",
-                "-45,00",
-                "-350,00",
-                "-90,00",
-                "-60,00",
-                "-180,00",
-                "-75,00",
-              ][index]
-            }
-          </RowAmount>
+                    <RowCategory>{expense.category}</RowCategory>
 
-          <RowDeleteIcon src={deleteIcon} alt="видалити" />
-        </TableRow>
-      ))}
+                    <RowAmount>
+                      -{expense.amount.toFixed(2).replace(".", ",")}
+                    </RowAmount>
+
+                    <RowDeleteIcon
+                      src={deleteIcon}
+                      alt="видалити"
+                      onClick={() => handleDeleteExpense(expense.id)}
+                    />
+                  </>
+                )}
+              </TableRow>
+            );
+          },
+        )}
+      </TableRowsContainer>
 
       <SummaryTable>
         <SummaryRow $top={0}>
           <SummaryTitle>ЗВЕДЕННЯ</SummaryTitle>
         </SummaryRow>
 
-        {[
-          { month: "ЛИСТОПАД", amount: "12 000.00" },
-          { month: "ЖОВТЕНЬ", amount: "12 000.00" },
-          { month: "ВЕРЕСЕНЬ", amount: "12 000.00" },
-          { month: "СЕРПЕНЬ", amount: "12 000.00" },
-          { month: "ЛИПЕНЬ", amount: "12 000.00" },
-          { month: "ЧЕРВЕНЬ", amount: "12 000.00" },
-        ].map((item, index) => (
+        {monthlyExpenses.map((item, index) => (
           <SummaryRow key={item.month} $top={(index + 1) * 40}>
             <SummaryMonth>{item.month}</SummaryMonth>
-            <SummaryAmount>{item.amount}</SummaryAmount>
+            <SummaryAmount>
+              {item.amount.toFixed(2).replace(".", ",")}
+            </SummaryAmount>
           </SummaryRow>
         ))}
       </SummaryTable>
