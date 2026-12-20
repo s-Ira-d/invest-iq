@@ -1,8 +1,8 @@
 {
   "files": {
     "main.css": "/invest-iq/static/css/main.0e4ba9e8.css",
-    "main.js": "/invest-iq/static/js/main.fab4bc35.js",
-    "static/media/products.svg": "/invest-iq/static/media/products.bc85c30c9591b48fe14bc47b296e9a43.svg",
+    "main.js": "/invest-iq/static/js/main.93b26588.js",
+    "static/media/products_black.svg": "/invest-iq/static/media/products_black.f9199b2f831d51c0bc97c701e7378150.svg",
     "static/media/salary2.svg": "/invest-iq/static/media/salary2.cac9b098125bedde2334c8dc88ac730a.svg",
     "static/media/background3.svg": "/invest-iq/static/media/background3.ceec80fcf8d2ad6fd0d23ea7ed6fcc6a.svg",
     "static/media/clay.svg": "/invest-iq/static/media/clay.51a9862dadf2375bba053bfa6f6d5aed.svg",
@@ -12,7 +12,7 @@
     "static/media/invoice.svg": "/invest-iq/static/media/invoice.cdf7381937c15ad184248ddce7766f17.svg",
     "static/media/calendar.svg": "/invest-iq/static/media/calendar.d58d6bfbc2c68ee135620551a62695bf.svg",
     "static/media/couch.svg": "/invest-iq/static/media/couch.4cb962eebcc2ca8378b86b1c04c9ab69.svg",
-    "static/media/salary.svg": "/invest-iq/static/media/salary.4fac3e84347e0d2b4027014d6890cb70.svg",
+    "static/media/salary_black.svg": "/invest-iq/static/media/salary_black.1218539c06777db218230dd2f16d2c0e.svg",
     "static/media/car.svg": "/invest-iq/static/media/car.f955ba480e6211d70e1715176dfa83c2.svg",
     "static/media/calculator.svg": "/invest-iq/static/media/calculator.548cfa77d066c8000a1216da93e9d1fb.svg",
     "static/media/kite.svg": "/invest-iq/static/media/kite.e143bd6e491c3ee1672aa9f91eab74cf.svg",
@@ -25,10 +25,10 @@
     "static/media/logo.svg": "/invest-iq/static/media/logo.e847d3f9b491f3bdef10009a95ba5ed7.svg",
     "static/media/grafic.svg": "/invest-iq/static/media/grafic.e2a18d7acd959a292bd561ac18aa0983.svg",
     "main.0e4ba9e8.css.map": "/invest-iq/static/css/main.0e4ba9e8.css.map",
-    "main.fab4bc35.js.map": "/invest-iq/static/js/main.fab4bc35.js.map"
+    "main.93b26588.js.map": "/invest-iq/static/js/main.93b26588.js.map"
   },
   "entrypoints": [
     "static/css/main.0e4ba9e8.css",
-    "static/js/main.fab4bc35.js"
+    "static/js/main.93b26588.js"
   ]
 }
