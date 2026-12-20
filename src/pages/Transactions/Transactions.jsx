@@ -3,6 +3,8 @@ import Header from "../../components/Header/Header";
 import { HomeContainer, HeroSection } from "../Home/Home.styled";
 
 import {
+  HeroImage,
+  ReportImages,
   TransactionsCard,
   ExpensesTab,
   IncomeTab,
@@ -17,10 +19,12 @@ import {
   TooltipMainText,
   TooltipSecondaryText,
 } from "./Transactions.styled";
-
+import image1 from "../../assets/background1.svg";
+import image2 from "../../assets/background2.svg";
+import image3 from "../../assets/background3.svg";
 import ExpensesForm from "./ExpensesForm";
 import IncomeForm from "./IncomeForm";
-import calculationsIcon from "../../assets/Vector.png";
+import calculationsIcon from "../../assets/grafic.svg";
 
 import { useNavigate } from "react-router-dom";
 
@@ -99,6 +103,17 @@ const Transactions = () => {
           )}
         </TransactionsCard>
       </HeroSection>
+      <ReportImages>
+        <HeroImage src={image1} alt="" $top={146.32} $left={10} $rotate={0} />
+
+        <HeroImage
+          src={image3}
+          alt=""
+          $top={224.33}
+          $left={144.01}
+          $rotate={8.89}
+        />
+      </ReportImages>
     </HomeContainer>
   );
 };

@@ -695,3 +695,19 @@ export const TooltipSecondaryText = styled.div`
   font-weight: 400;
   line-height: 16px;
 `;
+
+export const HeroImage = styled.img`
+  position: absolute;
+  width: 84px;
+  height: 84px;
+  top: ${({ $top }) => $top}px;
+  left: ${({ $left }) => $left}px;
+  transform: rotate(${({ $rotate }) => $rotate}deg);
+`;
+
+export const ReportImages = styled.div`
+  position: relative;
+  width: 100%;
+  height: 200px;
+  margin-top: 40px;
+`;

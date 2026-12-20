@@ -32,9 +32,10 @@ import {
   CategoryOption,
 } from "./Transactions.styled";
 import { useState, useRef, useEffect } from "react";
-import calendar from "../../assets/calendar.png";
-import calculator from "../../assets/calculator.png";
-import deleteIcon from "../../assets/delete 2.png";
+import calendar from "../../assets/calendar.svg";
+import calculator from "../../assets/calculator.svg";
+import deleteIcon from "../../assets/delete.svg";
+
 const getTodayDate = () => {
   const today = new Date();
   const year = today.getFullYear();

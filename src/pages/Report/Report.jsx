@@ -2,8 +2,9 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Header from "../../components/Header/Header";
 import { HomeContainer, HeroSection } from "../Home/Home.styled";
-
 import {
+  ReportImages,
+  HeroImage,
   BackArrow,
   ReportContent,
   ReportTopSection,
@@ -36,23 +37,26 @@ import {
   TooltipMainText,
   TooltipSecondaryText,
 } from "./Report.styled";
-import productsIcon from "../../assets/Group 62.png";
-import alcoholIcon from "../../assets/Group 62.png";
-import entertainmentIcon from "../../assets/Group 62.png";
-import healthIcon from "../../assets/Group 62.png";
-import transportIcon from "../../assets/Group 62.png";
-import homeIcon from "../../assets/Group 62.png";
-import technologyIcon from "../../assets/Group 62.png";
-import utilitiesIcon from "../../assets/Group 62.png";
-import sportIcon from "../../assets/Group 62.png";
-import educationIcon from "../../assets/Group 62.png";
-import otherIcon from "../../assets/Group 62.png";
-import salaryIcon from "../../assets/Group 62.png";
-import bonusIcon from "../../assets/Group 62.png";
-import giftsIcon from "../../assets/Group 62.png";
-import saleIcon from "../../assets/Group 62.png";
-import sideJobIcon from "../../assets/Group 62.png";
-import otherIncomeIcon from "../../assets/Group 62.png";
+import productsIcon from "../../assets/products.svg";
+import alcoholIcon from "../../assets/cocktail.svg";
+import entertainmentIcon from "../../assets/kite.svg";
+import healthIcon from "../../assets/hands.svg";
+import transportIcon from "../../assets/car.svg";
+import homeIcon from "../../assets/couch.svg";
+import technologyIcon from "../../assets/tools.svg";
+import utilitiesIcon from "../../assets/invoice.svg";
+import sportIcon from "../../assets/clay.svg";
+import educationIcon from "../../assets/book.svg";
+import otherIcon from "../../assets/invoice.svg";
+import salaryIcon from "../../assets/salary.svg";
+import bonusIcon from "../../assets/salary2.svg";
+import giftsIcon from "../../assets/salary.svg";
+import saleIcon from "../../assets/salary2.svg";
+import sideJobIcon from "../../assets/salary.svg";
+import otherIncomeIcon from "../../assets/salary2.svg";
+import image1 from "../../assets/background1.svg";
+import image2 from "../../assets/background2.svg";
+import image3 from "../../assets/background3.svg";
 
 const months = [
   "СІЧЕНЬ",
@@ -300,6 +304,25 @@ const Report = () => {
             </ReportCategories>
           </ReportContent>
         </HeroSection>
+        <ReportImages>
+          <HeroImage src={image1} alt="" $top={146.32} $left={10} $rotate={0} />
+
+          <HeroImage
+            src={image2}
+            alt=""
+            $top={88.32}
+            $left={1129}
+            $rotate={0}
+          />
+
+          <HeroImage
+            src={image3}
+            alt=""
+            $top={224.33}
+            $left={144.01}
+            $rotate={8.89}
+          />
+        </ReportImages>
       </HomeContainer>
     </>
   );

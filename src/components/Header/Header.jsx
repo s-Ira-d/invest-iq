@@ -17,7 +17,7 @@ import {
   LogoutCancelButton,
   LogoutCloseButton,
 } from "./Header.styled";
-import logo from "../../assets/logo.png";
+import logo from "../../assets/logo.svg";
 import { useAuth } from "../../context/AuthContext";
 import { toast } from "react-toastify";
 
