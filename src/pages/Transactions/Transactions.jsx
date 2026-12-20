@@ -20,7 +20,6 @@ import {
   TooltipSecondaryText,
 } from "./Transactions.styled";
 import image1 from "../../assets/background1.svg";
-import image2 from "../../assets/background2.svg";
 import image3 from "../../assets/background3.svg";
 import ExpensesForm from "./ExpensesForm";
 import IncomeForm from "./IncomeForm";

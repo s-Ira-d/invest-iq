@@ -395,6 +395,7 @@ export const CategoryCard = styled.div`
   align-items: center;
   justify-content: flex-start;
   text-align: center;
+  cursor: pointer;
 
   &:nth-child(n + 7) {
     position: relative;
@@ -424,6 +425,10 @@ export const CategoryIcon = styled.img`
   height: 42px;
   object-fit: contain;
   margin-bottom: 5px;
+  filter: ${({ $active }) =>
+    $active
+      ? "brightness(0) saturate(100%) invert(55%) sepia(93%) saturate(1900%) hue-rotate(344deg) brightness(102%)"
+      : "brightness(0)"};
 `;
 
 export const CategoryName = styled.div`
@@ -435,6 +440,7 @@ export const CategoryName = styled.div`
   letter-spacing: 0.24px;
   text-transform: uppercase;
   text-align: center;
+  color: ${({ $active }) => ($active ? "#FF751D" : "#52555f")};
 `;
 
 export const BackArrow = styled.span`
@@ -460,4 +466,100 @@ export const ReportImages = styled.div`
   width: 100%;
   height: 200px;
   margin-top: 40px;
+`;
+
+export const ReportChart = styled.div`
+  position: relative;
+  top: 80px;
+  width: 850px;
+  max-width: 100%;
+  height: 340px;
+  margin: 24px auto 0;
+  padding: 30px 40px 20px;
+  box-sizing: border-box;
+
+  background: #ffffff;
+  border-radius: 30px;
+  box-shadow: 0px 10px 60px 0px #aab2c533;
+`;
+
+export const ChartArea = styled.div`
+  position: relative;
+  width: 100%;
+  height: 285px;
+  overflow-x: auto;
+  overflow-y: hidden;
+`;
+
+export const ChartGridLines = styled.div`
+  position: absolute;
+  inset: 0 0 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+`;
+
+export const ChartGridLine = styled.div`
+  width: 100%;
+  height: 1px;
+  background: #e9edf5;
+`;
+
+export const ChartBars = styled.div`
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 250px;
+  min-width: 100%;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+`;
+
+export const ChartBarItem = styled.div`
+  position: relative;
+  flex: 1;
+  min-width: 45px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+`;
+
+export const ChartAmount = styled.div`
+  position: absolute;
+  bottom: ${({ $height }) => $height + 7}px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+
+  color: #52555f;
+  font-family: "Roboto", sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+`;
+
+export const ChartBar = styled.div`
+  width: 30px;
+  height: ${({ $height }) => $height}px;
+  min-height: 3px;
+  background: ${({ $orange }) => ($orange ? "#FF751D" : "#FFD8BD")};
+  border-radius: 9px 9px 0 0;
+`;
+
+export const ChartDescription = styled.div`
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 75px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  color: #52555f;
+  font-family: "Roboto", sans-serif;
+  font-size: 10px;
+  text-align: center;
 `;

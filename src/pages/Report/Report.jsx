@@ -36,8 +36,17 @@ import {
   BalanceTooltip,
   TooltipMainText,
   TooltipSecondaryText,
+  ReportChart,
+  ChartArea,
+  ChartGridLines,
+  ChartGridLine,
+  ChartBars,
+  ChartBarItem,
+  ChartAmount,
+  ChartBar,
+  ChartDescription,
 } from "./Report.styled";
-import productsIcon from "../../assets/products.svg";
+import productsIcon from "../../assets/products_black.svg";
 import alcoholIcon from "../../assets/cocktail.svg";
 import entertainmentIcon from "../../assets/kite.svg";
 import healthIcon from "../../assets/hands.svg";
@@ -48,11 +57,11 @@ import utilitiesIcon from "../../assets/invoice.svg";
 import sportIcon from "../../assets/clay.svg";
 import educationIcon from "../../assets/book.svg";
 import otherIcon from "../../assets/invoice.svg";
-import salaryIcon from "../../assets/salary.svg";
+import salaryIcon from "../../assets/salary_black.svg";
 import bonusIcon from "../../assets/salary2.svg";
-import giftsIcon from "../../assets/salary.svg";
+import giftsIcon from "../../assets/salary_black.svg";
 import saleIcon from "../../assets/salary2.svg";
-import sideJobIcon from "../../assets/salary.svg";
+import sideJobIcon from "../../assets/salary_black.svg";
 import otherIncomeIcon from "../../assets/salary2.svg";
 import image1 from "../../assets/background1.svg";
 import image2 from "../../assets/background2.svg";
@@ -121,6 +130,7 @@ const Report = () => {
   const [activeTab, setActiveTab] = useState("expenses");
 
   const expenses = getSavedItems("expenses");
+  const [selectedCategory, setSelectedCategory] = useState(null);
   const incomes = getSavedItems("incomes");
 
   const selectedMonth = period.getMonth() + 1;
@@ -164,6 +174,21 @@ const Report = () => {
     };
   });
 
+  const chartItems = selectedCategory
+    ? currentItems.filter((item) => item.category === selectedCategory)
+    : [];
+
+  const maxChartAmount = Math.max(
+    ...chartItems.map((item) => Number(item.amount)),
+    0,
+  );
+
+  const getChartBarHeight = (amount) => {
+    if (maxChartAmount === 0) return 3;
+
+    return Math.max((Number(amount) / maxChartAmount) * 230, 3);
+  };
+
   const maxAmount = Math.max(
     ...categoryTotals.map((category) => category.amount),
     0,
@@ -190,8 +215,14 @@ const Report = () => {
 
   const changeTab = () => {
     setActiveTab((prev) => (prev === "expenses" ? "incomes" : "expenses"));
+    setSelectedCategory(null);
   };
 
+  const handleCategoryClick = (categoryName) => {
+    setSelectedCategory((prev) =>
+      prev === categoryName ? null : categoryName,
+    );
+  };
   return (
     <>
       <HomeContainer>
@@ -290,18 +321,76 @@ const Report = () => {
 
               <CategoryGrid>
                 {categoryTotals.map((category) => (
-                  <CategoryCard key={category.name}>
+                  <CategoryCard
+                    key={category.name}
+                    $active={selectedCategory === category.name}
+                    onClick={() => handleCategoryClick(category.name)}
+                  >
                     <CategoryAmount>
                       {formatAmount(category.amount)}
                     </CategoryAmount>
 
-                    <CategoryIcon src={category.icon} alt={category.name} />
+                    <CategoryIcon
+                      src={category.icon}
+                      alt={category.name}
+                      $active={selectedCategory === category.name}
+                    />
 
-                    <CategoryName>{category.name}</CategoryName>
+                    <CategoryName $active={selectedCategory === category.name}>
+                      {category.name}
+                    </CategoryName>
                   </CategoryCard>
                 ))}
               </CategoryGrid>
             </ReportCategories>
+            {selectedCategory && (
+              <ReportChart>
+                <ChartArea>
+                  <ChartGridLines
+                    style={{
+                      minWidth: `${Math.max(chartItems.length * 65, 0)}px`,
+                    }}
+                  >
+                    {Array.from({ length: 9 }).map((_, index) => (
+                      <ChartGridLine key={index} />
+                    ))}
+                  </ChartGridLines>
+
+                  <ChartBars
+                    style={{
+                      minWidth: `${Math.max(chartItems.length * 65, 0)}px`,
+                    }}
+                  >
+                    {chartItems.length > 0 ? (
+                      chartItems.map((item, index) => {
+                        const barHeight = getChartBarHeight(item.amount);
+
+                        return (
+                          <ChartBarItem key={item.id || index}>
+                            <ChartAmount $height={barHeight}>
+                              {formatAmount(Number(item.amount))} грн
+                            </ChartAmount>
+
+                            <ChartBar
+                              $height={barHeight}
+                              $orange={index % 3 === 0}
+                            />
+
+                            <ChartDescription>
+                              {item.description}
+                            </ChartDescription>
+                          </ChartBarItem>
+                        );
+                      })
+                    ) : (
+                      <ChartBarItem>
+                        <ChartBar $height={3} $orange />
+                      </ChartBarItem>
+                    )}
+                  </ChartBars>
+                </ChartArea>
+              </ReportChart>
+            )}
           </ReportContent>
         </HeroSection>
         <ReportImages>
