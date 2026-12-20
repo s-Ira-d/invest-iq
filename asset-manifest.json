@@ -1,14 +1,34 @@
 {
   "files": {
     "main.css": "/invest-iq/static/css/main.0e4ba9e8.css",
-    "main.js": "/invest-iq/static/js/main.02058d8c.js",
-    "static/media/Rectangle 54.png": "/invest-iq/static/media/Rectangle 54.0df0f8abf4fc1459ccc1.png",
+    "main.js": "/invest-iq/static/js/main.fab4bc35.js",
+    "static/media/products.svg": "/invest-iq/static/media/products.bc85c30c9591b48fe14bc47b296e9a43.svg",
+    "static/media/salary2.svg": "/invest-iq/static/media/salary2.cac9b098125bedde2334c8dc88ac730a.svg",
+    "static/media/background3.svg": "/invest-iq/static/media/background3.ceec80fcf8d2ad6fd0d23ea7ed6fcc6a.svg",
+    "static/media/clay.svg": "/invest-iq/static/media/clay.51a9862dadf2375bba053bfa6f6d5aed.svg",
+    "static/media/cocktail.svg": "/invest-iq/static/media/cocktail.3f0328fc799412b135e2d74f434ef07a.svg",
+    "static/media/tools.svg": "/invest-iq/static/media/tools.411e6e82b13f8d5518b12773219064b6.svg",
+    "static/media/hands.svg": "/invest-iq/static/media/hands.df2d55910603a729f966956f3f7c332f.svg",
+    "static/media/invoice.svg": "/invest-iq/static/media/invoice.cdf7381937c15ad184248ddce7766f17.svg",
+    "static/media/calendar.svg": "/invest-iq/static/media/calendar.d58d6bfbc2c68ee135620551a62695bf.svg",
+    "static/media/couch.svg": "/invest-iq/static/media/couch.4cb962eebcc2ca8378b86b1c04c9ab69.svg",
+    "static/media/salary.svg": "/invest-iq/static/media/salary.4fac3e84347e0d2b4027014d6890cb70.svg",
+    "static/media/car.svg": "/invest-iq/static/media/car.f955ba480e6211d70e1715176dfa83c2.svg",
+    "static/media/calculator.svg": "/invest-iq/static/media/calculator.548cfa77d066c8000a1216da93e9d1fb.svg",
+    "static/media/kite.svg": "/invest-iq/static/media/kite.e143bd6e491c3ee1672aa9f91eab74cf.svg",
+    "static/media/background1.svg": "/invest-iq/static/media/background1.37ad5727d2687f5fab3407bf36900b2c.svg",
+    "static/media/book.svg": "/invest-iq/static/media/book.bfed210772041c369519ad196e6a2d70.svg",
+    "static/media/delete.svg": "/invest-iq/static/media/delete.643fb4911d069dbc89355eaaaba02bf5.svg",
+    "static/media/background2.svg": "/invest-iq/static/media/background2.92d1e06e205c8990015c775e71006577.svg",
     "index.html": "/invest-iq/index.html",
+    "static/media/google-symbol 1.svg": "/invest-iq/static/media/google-symbol 1.2dde51751db4b8b54ed902f221f44bc0.svg",
+    "static/media/logo.svg": "/invest-iq/static/media/logo.e847d3f9b491f3bdef10009a95ba5ed7.svg",
+    "static/media/grafic.svg": "/invest-iq/static/media/grafic.e2a18d7acd959a292bd561ac18aa0983.svg",
     "main.0e4ba9e8.css.map": "/invest-iq/static/css/main.0e4ba9e8.css.map",
-    "main.02058d8c.js.map": "/invest-iq/static/js/main.02058d8c.js.map"
+    "main.fab4bc35.js.map": "/invest-iq/static/js/main.fab4bc35.js.map"
   },
   "entrypoints": [
     "static/css/main.0e4ba9e8.css",
-    "static/js/main.02058d8c.js"
+    "static/js/main.fab4bc35.js"
   ]
 }
