@@ -9,6 +9,7 @@ import {
   UserName,
   HeaderDivider,
   LogoutButton,
+  LogoutIcon,
   LogoutModalOverlay,
   LogoutModal,
   LogoutModalTitle,
@@ -18,6 +19,7 @@ import {
   LogoutCloseButton,
 } from "./Header.styled";
 import logo from "../../assets/logo.svg";
+import logoutIcon from "../../assets/logout.svg";
 import { useAuth } from "../../context/AuthContext";
 import { toast } from "react-toastify";
 
@@ -46,8 +48,12 @@ const Header = () => {
 
           <HeaderDivider />
 
-          <LogoutButton onClick={() => setIsLogoutOpen(true)}>
-            Вийти
+          <LogoutButton
+            onClick={() => setIsLogoutOpen(true)}
+            aria-label="Вийти з акаунта"
+          >
+            <span>Вийти</span>
+            <LogoutIcon src={logoutIcon} alt="" />
           </LogoutButton>
         </UserInfo>
       )}
