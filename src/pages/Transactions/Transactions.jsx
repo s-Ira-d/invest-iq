@@ -1,10 +1,12 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import Header from "../../components/Header/Header";
-import { HomeContainer, HeroSection } from "../Home/Home.styled";
+import { HomeContainer } from "../Home/Home.styled";
 
 import {
   HeroImage,
   ReportImages,
+  TransactionsHeroSection,
   TransactionsCard,
   ExpensesTab,
   IncomeTab,
@@ -18,18 +20,22 @@ import {
   BalanceTooltip,
   TooltipMainText,
   TooltipSecondaryText,
+  TopControls,
+  BalanceControls,
+  CalculationsLink,
 } from "./Transactions.styled";
+
 import image1 from "../../assets/background1.svg";
 import image3 from "../../assets/background3.svg";
-import ExpensesForm from "./ExpensesForm";
-import IncomeForm from "./IncomeForm";
 import calculationsIcon from "../../assets/grafic.svg";
 
-import { useNavigate } from "react-router-dom";
+import ExpensesForm from "./ExpensesForm";
+import IncomeForm from "./IncomeForm";
 
 const Transactions = () => {
   const [activeTab, setActiveTab] = useState("expenses");
   const navigate = useNavigate();
+
   const [balance, setBalance] = useState(
     () => localStorage.getItem("balance") || "00.00",
   );
@@ -48,38 +54,51 @@ const Transactions = () => {
     setBalance(value);
     localStorage.setItem("balance", value);
   };
+
   return (
     <HomeContainer>
       <Header />
 
-      <HeroSection>
-        <BalanceLabel>Баланс:</BalanceLabel>
-        <BalanceFieldWrapper>
-          <BalanceAmountButton
-            type="text"
-            value={balance}
-            onChange={handleBalanceChange}
-          />
+      <TransactionsHeroSection>
+        <TopControls>
+          <BalanceControls>
+            <BalanceLabel>Баланс:</BalanceLabel>
 
-          <BalanceCurrency>UAH</BalanceCurrency>
+            <BalanceFieldWrapper>
+              <BalanceAmountButton
+                type="text"
+                value={balance}
+                onChange={handleBalanceChange}
+              />
 
-          <BalanceTooltip>
-            <TooltipMainText>
-              Привіт! Для початку роботи внесіть свій поточний баланс рахунку!
-            </TooltipMainText>
+              <BalanceCurrency>UAH</BalanceCurrency>
 
-            <TooltipSecondaryText>
-              Ви не можете витрачати гроші, поки їх у Вас немає :)
-            </TooltipSecondaryText>
-          </BalanceTooltip>
-        </BalanceFieldWrapper>
-        <ConfirmBalanceButton onClick={handleBalanceConfirm}>
-          ПІДТВЕРДИТИ
-        </ConfirmBalanceButton>
-        <GoToCalculationsText onClick={() => navigate("/report")}>
-          Перейти до розрахунків
-        </GoToCalculationsText>
-        <CalculationsIcon src={calculationsIcon} alt="розрахунки" />
+              <BalanceTooltip>
+                <TooltipMainText>
+                  Привіт! Для початку роботи внесіть свій поточний баланс
+                  рахунку!
+                </TooltipMainText>
+
+                <TooltipSecondaryText>
+                  Ви не можете витрачати гроші, поки їх у Вас немає :)
+                </TooltipSecondaryText>
+              </BalanceTooltip>
+            </BalanceFieldWrapper>
+
+            <ConfirmBalanceButton onClick={handleBalanceConfirm}>
+              ПІДТВЕРДИТИ
+            </ConfirmBalanceButton>
+          </BalanceControls>
+
+          <CalculationsLink>
+            <GoToCalculationsText onClick={() => navigate("/report")}>
+              Перейти до розрахунків
+            </GoToCalculationsText>
+
+            <CalculationsIcon src={calculationsIcon} alt="розрахунки" />
+          </CalculationsLink>
+        </TopControls>
+
         <TransactionsCard>
           <ExpensesTab
             $active={activeTab === "expenses"}
@@ -101,7 +120,8 @@ const Transactions = () => {
             <IncomeForm balance={balance} setBalance={setBalance} />
           )}
         </TransactionsCard>
-      </HeroSection>
+      </TransactionsHeroSection>
+
       <ReportImages>
         <HeroImage src={image1} alt="" $top={146.32} $left={10} $rotate={0} />
 

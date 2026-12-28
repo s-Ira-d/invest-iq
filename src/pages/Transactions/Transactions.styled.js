@@ -1,4 +1,16 @@
 import styled from "styled-components";
+import { HeroSection } from "../Home/Home.styled";
+
+export const TransactionsHeroSection = styled(HeroSection)`
+  @media (min-width: 768px) and (max-width: 850px) {
+    height: 850px;
+  }
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    height: 1080px;
+    overflow: visible;
+  }
+`;
 
 export const TransactionsCard = styled.div`
   position: absolute;
@@ -7,55 +19,75 @@ export const TransactionsCard = styled.div`
   top: 188px;
   left: 50%;
   transform: translateX(-50%);
-
   box-sizing: border-box;
   border-radius: 0 30px 30px 30px;
   background-color: #ffffff;
   box-shadow: 0px 10px 60px 0px #aab2c533;
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    width: calc(100% - 40px);
+  }
+
+  @media (min-width: 768px) and (max-width: 850px) {
+    height: 870px;
+  }
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    width: calc(100% - 24px);
+    height: 820px;
+    border-radius: 0 20px 20px 20px;
+  }
 `;
 
 export const ExpensesTab = styled.button`
   position: absolute;
   top: -39px;
   left: 0;
-
   width: 138px;
   height: 40px;
   padding: 0;
-
   border: none;
   border-radius: 20px 20px 0 0;
   background-color: ${({ $active }) => ($active ? "#ffffff" : "#fafbfd")};
   color: ${({ $active }) => ($active ? "#ff751d" : "#000000")};
-
   font-family: "Roboto", sans-serif;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.24px;
-
   cursor: pointer;
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    width: 50%;
+    height: 38px;
+    top: -37px;
+    border-radius: 16px 16px 0 0;
+  }
 `;
 
 export const IncomeTab = styled.button`
   position: absolute;
   top: -39px;
   left: 138px;
-
   width: 138px;
   height: 40px;
   padding: 0;
-
   border: none;
   border-radius: 20px 20px 0 0;
   background-color: ${({ $active }) => ($active ? "#ffffff" : "#fafbfd")};
   color: ${({ $active }) => ($active ? "#ff751d" : "#000000")};
-
   font-family: "Roboto", sans-serif;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.24px;
-
   cursor: pointer;
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    width: 50%;
+    height: 38px;
+    top: -37px;
+    left: 50%;
+    border-radius: 16px 16px 0 0;
+  }
 `;
 
 export const DateIcon = styled.img`
@@ -64,6 +96,13 @@ export const DateIcon = styled.img`
   height: 20px;
   top: 45px;
   left: 20px;
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    top: 30px;
+    left: 16px;
+    width: 18px;
+    height: 18px;
+  }
 `;
 
 export const DateText = styled.div`
@@ -72,12 +111,19 @@ export const DateText = styled.div`
   height: 40px;
   top: 50px;
   left: 50px;
-
   font-family: "Roboto", sans-serif;
   font-size: 12px;
   font-weight: 900;
   letter-spacing: 0.48px;
   color: #52555f;
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    top: 32px;
+    left: 44px;
+    width: auto;
+    height: 20px;
+    font-size: 11px;
+  }
 `;
 
 export const FieldsContainer = styled.div`
@@ -86,11 +132,23 @@ export const FieldsContainer = styled.div`
   height: 44px;
   top: 33px;
   left: 147px;
-
   box-sizing: border-box;
   background-color: #ffffff;
   border: 2px solid #f5f6fb;
   border-radius: 16px 16px 16px 0;
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    left: 120px;
+    width: calc(100% - 140px);
+  }
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    top: 72px;
+    left: 16px;
+    width: calc(100% - 32px);
+    height: 132px;
+    border-radius: 14px;
+  }
 `;
 
 export const DescriptionField = styled.input`
@@ -101,14 +159,11 @@ export const DescriptionField = styled.input`
   height: 40px;
   box-sizing: border-box;
   padding-left: 19px;
-
   display: flex;
   align-items: center;
-
   border: none;
   outline: none;
   background: transparent;
-
   font-family: "Roboto", sans-serif;
   font-size: 12px;
   font-weight: 400;
@@ -118,6 +173,16 @@ export const DescriptionField = styled.input`
   &::placeholder {
     color: #c7ccdc;
     opacity: 1;
+  }
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    width: 48%;
+  }
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    width: 100%;
+    height: 42px;
+    padding: 0 14px;
   }
 `;
 
@@ -129,17 +194,28 @@ export const CategoryField = styled.div`
   height: 40px;
   box-sizing: border-box;
   padding-left: 20px;
-
   display: flex;
   align-items: center;
-
   font-family: "Roboto", sans-serif;
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0.24px;
   color: ${({ $selected }) => ($selected ? "#52555f" : "#c7ccdc")};
-
   cursor: pointer;
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    left: 48%;
+    width: 31%;
+    padding-left: 12px;
+  }
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    top: 44px;
+    left: 0;
+    width: 100%;
+    height: 42px;
+    padding: 0 14px;
+  }
 `;
 
 export const AmountField = styled.input`
@@ -150,14 +226,11 @@ export const AmountField = styled.input`
   height: 40px;
   box-sizing: border-box;
   padding-left: 2px;
-
   display: flex;
   align-items: center;
-
   border: none;
   outline: none;
   background: transparent;
-
   font-family: "Roboto", sans-serif;
   font-size: 12px;
   font-weight: 400;
@@ -168,23 +241,44 @@ export const AmountField = styled.input`
     color: #c7ccdc;
     opacity: 1;
   }
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    left: 79%;
+    width: 21%;
+    padding-right: 25px;
+  }
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    top: 88px;
+    left: 0;
+    width: 100%;
+    height: 42px;
+    padding: 0 42px 0 14px;
+  }
 `;
 
 export const CategoryArrow = styled.div`
   position: absolute;
   top: 50%;
   left: 445px;
-
   width: 6px;
   height: 6px;
-
   border-right: 2px solid #c7ccdc;
   border-bottom: 2px solid #c7ccdc;
-
   transform: translateY(-50%)
     rotate(${({ $open }) => ($open ? "225deg" : "45deg")});
   cursor: pointer;
   z-index: 2;
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    left: 75%;
+  }
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    top: 65px;
+    left: auto;
+    right: 16px;
+  }
 `;
 
 export const CategoryDropdown = styled.div`
@@ -195,12 +289,22 @@ export const CategoryDropdown = styled.div`
   max-height: 220px;
   overflow-y: auto;
   box-sizing: border-box;
-
   background-color: #ffffff;
   border: 2px solid #f5f6fb;
   border-radius: 0 0 12px 12px;
-
   z-index: 20;
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    left: 48%;
+    width: 31%;
+  }
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    top: 86px;
+    left: 0;
+    width: 100%;
+    max-height: 180px;
+  }
 `;
 
 export const CategoryOption = styled.div`
@@ -208,16 +312,13 @@ export const CategoryOption = styled.div`
   min-height: 34px;
   box-sizing: border-box;
   padding: 0 18px;
-
   display: flex;
   align-items: center;
-
   font-family: "Roboto", sans-serif;
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0.24px;
   color: #52555f;
-
   cursor: pointer;
 
   &:hover {
@@ -231,6 +332,19 @@ export const CalculatorIcon = styled.img`
   height: 20px;
   top: 10px;
   left: 561px;
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    left: auto;
+    right: 8px;
+  }
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    top: 99px;
+    left: auto;
+    right: 12px;
+    width: 18px;
+    height: 18px;
+  }
 `;
 
 export const FieldDivider = styled.div`
@@ -243,54 +357,94 @@ export const FieldDivider = styled.div`
 
 export const FirstDivider = styled(FieldDivider)`
   left: 289px;
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    left: 48%;
+  }
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    top: 42px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+  }
 `;
 
 export const SecondDivider = styled(FieldDivider)`
   left: 475px;
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    left: 79%;
+  }
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    top: 86px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+  }
 `;
 
 export const EnterButton = styled.button`
   position: absolute;
   top: 33px;
   left: 775px;
-
   width: 125px;
   height: 44px;
   padding: 0;
-
   border: none;
   border-radius: 16px;
   background-color: #ff751d;
-
   cursor: pointer;
-
   font-family: "Roboto", sans-serif;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.24px;
   color: #ffffff;
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    top: 88px;
+    left: 120px;
+  }
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    top: 220px;
+    left: 16px;
+    width: calc(50% - 22px);
+    height: 42px;
+    border-radius: 14px;
+  }
 `;
 
 export const ClearButton = styled.button`
   position: absolute;
   top: 33px;
   left: 915px;
-
   width: 125px;
   height: 44px;
   padding: 0;
-
   border: 2px solid #f6f7fc;
   border-radius: 16px;
   background-color: #ffffff;
-
   cursor: pointer;
-
   font-family: "Roboto", sans-serif;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.24px;
   color: #52555f;
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    top: 88px;
+    left: 260px;
+  }
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    top: 220px;
+    left: calc(50% + 6px);
+    width: calc(50% - 22px);
+    height: 42px;
+    border-radius: 14px;
+  }
 `;
 
 export const TableHeader = styled.div`
@@ -299,19 +453,33 @@ export const TableHeader = styled.div`
   height: 38px;
   top: 136px;
   left: 20px;
-
   background-color: #f5f6fb;
   border-radius: 16px 16px 0 0;
+
+  @media (min-width: 851px) and (max-width: 1024px) {
+    width: calc(100% - 310px);
+  }
+
+  @media (min-width: 768px) and (max-width: 850px) {
+    top: 150px;
+    width: calc(100% - 40px);
+  }
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    top: 284px;
+    left: 12px;
+    width: calc(100% - 24px);
+    height: 36px;
+    border-radius: 12px 12px 0 0;
+  }
 `;
 
 export const TableRowsContainer = styled.div`
   position: absolute;
   top: 174px;
   left: 20px;
-
   width: 760px;
   height: 360px;
-
   overflow-y: auto;
   overflow-x: hidden;
 
@@ -331,48 +499,98 @@ export const TableRowsContainer = styled.div`
 
   scrollbar-color: #ff751d #f5f6fb;
   scrollbar-width: thin;
+
+  @media (min-width: 851px) and (max-width: 1024px) {
+    width: calc(100% - 310px);
+  }
+
+  @media (min-width: 768px) and (max-width: 850px) {
+    top: 188px;
+    width: calc(100% - 40px);
+  }
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    top: 320px;
+    left: 12px;
+    width: calc(100% - 24px);
+    height: 420px;
+  }
 `;
 
 const TableTitle = styled.div`
   position: absolute;
   top: 0;
   height: 38px;
-
   display: flex;
   align-items: center;
-
   font-family: "Roboto", sans-serif;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.24px;
   color: #000000;
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    height: 36px;
+    font-size: 10px;
+    letter-spacing: 0;
+  }
 `;
 
 export const DateTitle = styled(TableTitle)`
   left: 20px;
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    left: 2.6%;
+  }
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    left: 8px;
+  }
 `;
 
 export const DescriptionTitle = styled(TableTitle)`
   left: 124px;
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    left: 16.3%;
+  }
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    left: 25%;
+  }
 `;
 
 export const CategoryTitle = styled(TableTitle)`
   left: 385px;
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    left: 50.7%;
+  }
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    display: none;
+  }
 `;
 
 export const AmountTitle = styled(TableTitle)`
   left: 595px;
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    left: 78.3%;
+  }
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    left: 67%;
+  }
 `;
 
 export const TableRow = styled.div`
   position: relative;
   flex: 0 0 40px;
-
   width: 760px;
   height: 40px;
   box-sizing: border-box;
   background-color: #ffffff;
-
   border-top: 2px solid #f5f6fb;
   border-right: 6px solid #f5f6fb;
   border-bottom: 2px solid #f5f6fb;
@@ -380,6 +598,16 @@ export const TableRow = styled.div`
 
   &:not(:first-child) {
     border-top: 0;
+  }
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    width: 100%;
+  }
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    width: 100%;
+    height: 42px;
+    flex-basis: 42px;
   }
 `;
 
@@ -391,12 +619,23 @@ export const RowDate = styled.div`
   height: 100%;
   display: flex;
   align-items: center;
-
   font-family: "Roboto", sans-serif;
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0.48px;
   color: #52555f;
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    left: 2.6%;
+    width: 12%;
+  }
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    left: 8px;
+    width: 21%;
+    font-size: 9px;
+    letter-spacing: 0;
+  }
 `;
 
 export const RowDescription = styled.div`
@@ -407,12 +646,29 @@ export const RowDescription = styled.div`
   height: 100%;
   display: flex;
   align-items: center;
-
   font-family: "Roboto", sans-serif;
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0.48px;
   color: #52555f;
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    left: 16.3%;
+    width: 31%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    left: 25%;
+    width: 39%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 10px;
+    letter-spacing: 0;
+  }
 `;
 
 export const RowCategory = styled.div`
@@ -423,12 +679,23 @@ export const RowCategory = styled.div`
   height: 100%;
   display: flex;
   align-items: center;
-
   font-family: "Roboto", sans-serif;
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0.48px;
   color: #52555f;
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    left: 50.7%;
+    width: 20%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    display: none;
+  }
 `;
 
 export const RowAmount = styled.div`
@@ -439,12 +706,23 @@ export const RowAmount = styled.div`
   height: 100%;
   display: flex;
   align-items: center;
-
   font-family: "Roboto", sans-serif;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.48px;
   color: #e7192e;
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    left: 73%;
+    width: 15%;
+  }
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    left: 67%;
+    width: 22%;
+    font-size: 10px;
+    letter-spacing: 0;
+  }
 `;
 
 export const RowDeleteIcon = styled.img`
@@ -455,6 +733,17 @@ export const RowDeleteIcon = styled.img`
   top: 50%;
   transform: translateY(-50%);
   cursor: pointer;
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    left: 90%;
+  }
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    left: auto;
+    right: 7px;
+    width: 14px;
+    height: 14px;
+  }
 `;
 
 export const SummaryTable = styled.div`
@@ -463,6 +752,19 @@ export const SummaryTable = styled.div`
   height: 278px;
   top: 136px;
   left: 810px;
+
+  @media (min-width: 851px) and (max-width: 1024px) {
+    left: calc(100% - 250px);
+  }
+
+  @media (min-width: 768px) and (max-width: 850px) {
+    top: 570px;
+    left: 20px;
+  }
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    display: none;
+  }
 `;
 
 export const SummaryTitle = styled.div`
@@ -471,10 +773,8 @@ export const SummaryTitle = styled.div`
   left: 80px;
   width: auto;
   height: 38px;
-
   display: flex;
   align-items: center;
-
   font-family: "Roboto", sans-serif;
   font-size: 12px;
   font-weight: 700;
@@ -488,9 +788,7 @@ export const SummaryRow = styled.div`
   height: 38px;
   top: ${({ $top }) => $top}px;
   left: 0;
-
   background-color: #f5f6fb;
-
   border-radius: ${({ $top }) =>
     $top === 0 ? "15px 15px 0 0" : $top === 240 ? "0 0 15px 0" : "0"};
 `;
@@ -501,10 +799,8 @@ export const SummaryMonth = styled.div`
   top: 0;
   width: 100px;
   height: 38px;
-
   display: flex;
   align-items: center;
-
   font-family: "Roboto", sans-serif;
   font-size: 12px;
   font-weight: 400;
@@ -518,10 +814,8 @@ export const SummaryAmount = styled.div`
   top: 0;
   width: 84px;
   height: 38px;
-
   display: flex;
   align-items: center;
-
   font-family: "Roboto", sans-serif;
   font-size: 12px;
   font-weight: 400;
@@ -537,32 +831,37 @@ export const BalanceLabel = styled.div`
   position: absolute;
   top: 70px;
   left: 540px;
-
   font-family: "Roboto", sans-serif;
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.24px;
   color: #52555fb2;
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    top: 55px;
+    left: 30%;
+  }
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    top: 58px;
+    left: calc(50% - 125px);
+  }
 `;
 
 export const BalanceAmountButton = styled.input`
   top: 55px;
   left: 0;
   z-index: 10;
-
   width: 125px;
   height: 44px;
   padding: 0 5px;
   box-sizing: border-box;
-
   border: 2px solid #ffffff;
   border-radius: 16px;
   background-color: #f5f6fb;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   text-align: center;
   font-family: "Roboto", sans-serif;
   font-size: 12px;
@@ -576,41 +875,63 @@ export const ConfirmBalanceButton = styled.button`
   position: absolute;
   top: 55px;
   left: 760px;
-
   width: 125px;
   height: 44px;
   padding: 0;
-
   border: 2px solid #ffffff;
   border-radius: 16px;
   background-color: #f5f6fb;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   font-family: "Roboto", sans-serif;
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0.24px;
   color: #52555fb2;
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    top: 40px;
+    left: calc(40% + 140px);
+  }
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    top: 105px;
+    left: calc(50% - 62px);
+    width: 125px;
+    height: 38px;
+    font-size: 10px;
+  }
 `;
 
 export const GoToCalculationsText = styled.button`
   position: absolute;
   top: 70px;
   left: 1050px;
-
   padding: 0;
   border: none;
   background: transparent;
   cursor: pointer;
-
   font-family: "Roboto", sans-serif;
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0.48px;
   color: #52555fb2;
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    top: 105px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    top: 151px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 11px;
+  }
 `;
 export const CalculationsIcon = styled.img`
   position: absolute;
@@ -618,6 +939,19 @@ export const CalculationsIcon = styled.img`
   height: 14px;
   top: 68px;
   left: 1220px;
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    top: 105px;
+    left: calc(50% + 80px);
+  }
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    top: 151px;
+    left: calc(50% + 83px);
+    width: 14px;
+    height: 14px;
+    display: block;
+  }
 `;
 
 export const BalanceTooltip = styled.div`
@@ -628,15 +962,12 @@ export const BalanceTooltip = styled.div`
   width: 294px;
   padding: 30px;
   box-sizing: border-box;
-
   background: linear-gradient(to bottom right, #1d346a, #031634);
   border-radius: 30px;
   color: #ffffff;
-
   font-family: "Roboto", sans-serif;
   font-size: 14px;
   line-height: 20px;
-
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.2s ease;
@@ -649,6 +980,12 @@ export const BalanceTooltip = styled.div`
     border-left: 12px solid transparent;
     border-right: 12px solid transparent;
     border-bottom: 12px solid #1d346a;
+  }
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    width: min(294px, calc(100vw - 40px));
+    padding: 20px;
+    border-radius: 20px;
   }
 `;
 
@@ -664,6 +1001,16 @@ export const BalanceFieldWrapper = styled.div`
     opacity: 1;
     visibility: visible;
   }
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    top: 40px;
+    left: 40%;
+  }
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    top: 45px;
+    left: calc(50% - 55px);
+  }
 `;
 
 export const BalanceCurrency = styled.span`
@@ -673,7 +1020,6 @@ export const BalanceCurrency = styled.span`
   height: 44px;
   display: flex;
   align-items: center;
-
   font-family: "Roboto", sans-serif;
   font-size: 12px;
   font-weight: 700;
@@ -710,4 +1056,81 @@ export const ReportImages = styled.div`
   width: 100%;
   height: 200px;
   margin-top: 40px;
+
+  @media (max-width: 767px) {
+    display: none;
+  }
+`;
+
+export const TopControls = styled.div`
+  display: contents;
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    position: absolute;
+    top: 40px;
+    left: 9%;
+    right: 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: 10;
+  }
+`;
+
+export const BalanceControls = styled.div`
+  display: contents;
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 1 auto;
+
+    ${BalanceLabel} {
+      position: static;
+      flex: 0 0 auto;
+      white-space: nowrap;
+    }
+
+    ${BalanceFieldWrapper} {
+      position: relative;
+      top: auto;
+      left: auto;
+      flex: 0 0 125px;
+    }
+
+    ${ConfirmBalanceButton} {
+      position: static;
+      flex: 0 0 125px;
+      white-space: nowrap;
+    }
+  }
+`;
+
+export const CalculationsLink = styled.div`
+  display: contents;
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+    flex: 0 0 auto;
+    white-space: nowrap;
+
+    ${GoToCalculationsText} {
+      position: static;
+      transform: none;
+      white-space: nowrap;
+    }
+
+    ${CalculationsIcon} {
+      position: static;
+      display: block;
+      flex: 0 0 14px;
+      width: 14px;
+      height: 14px;
+    }
+  }
 `;
