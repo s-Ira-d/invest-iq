@@ -7,8 +7,8 @@ export const TransactionsHeroSection = styled(HeroSection)`
   }
 
   @media (min-width: 320px) and (max-width: 767px) {
-    height: 1080px;
-    overflow: visible;
+    height: 610px;
+    overflow: hidden;
   }
 `;
 
@@ -23,7 +23,7 @@ export const TransactionsCard = styled.div`
   border-radius: 0 30px 30px 30px;
   background-color: #ffffff;
   box-shadow: 0px 10px 60px 0px #aab2c533;
-
+  overflow: hidden;
   @media (min-width: 768px) and (max-width: 1024px) {
     width: calc(100% - 40px);
   }
@@ -34,8 +34,11 @@ export const TransactionsCard = styled.div`
 
   @media (min-width: 320px) and (max-width: 767px) {
     width: calc(100% - 24px);
-    height: 820px;
+    height: 422px;
     border-radius: 0 20px 20px 20px;
+    background-color: transparent;
+    box-shadow: none;
+    overflow: hidden;
   }
 `;
 
@@ -57,10 +60,12 @@ export const ExpensesTab = styled.button`
   cursor: pointer;
 
   @media (min-width: 320px) and (max-width: 767px) {
-    width: 50%;
-    height: 38px;
-    top: -37px;
-    border-radius: 16px 16px 0 0;
+    top: 382px;
+    bottom: auto;
+    left: 8px;
+    width: calc(50% - 12px);
+    height: 40px;
+    border-radius: 14px;
   }
 `;
 
@@ -82,11 +87,12 @@ export const IncomeTab = styled.button`
   cursor: pointer;
 
   @media (min-width: 320px) and (max-width: 767px) {
-    width: 50%;
-    height: 38px;
-    top: -37px;
-    left: 50%;
-    border-radius: 16px 16px 0 0;
+    top: 382px;
+    bottom: auto;
+    left: calc(50% + 4px);
+    width: calc(50% - 12px);
+    height: 40px;
+    border-radius: 14px;
   }
 `;
 
@@ -98,8 +104,8 @@ export const DateIcon = styled.img`
   left: 20px;
 
   @media (min-width: 320px) and (max-width: 767px) {
-    top: 30px;
-    left: 16px;
+    top: 25px;
+    left: calc(50% - 48px);
     width: 18px;
     height: 18px;
   }
@@ -118,9 +124,9 @@ export const DateText = styled.div`
   color: #52555f;
 
   @media (min-width: 320px) and (max-width: 767px) {
-    top: 32px;
-    left: 44px;
-    width: auto;
+    top: 29px;
+    left: calc(50% - 23px);
+    width: 74px;
     height: 20px;
     font-size: 11px;
   }
@@ -143,11 +149,7 @@ export const FieldsContainer = styled.div`
   }
 
   @media (min-width: 320px) and (max-width: 767px) {
-    top: 72px;
-    left: 16px;
-    width: calc(100% - 32px);
-    height: 132px;
-    border-radius: 14px;
+    display: none;
   }
 `;
 
@@ -408,11 +410,7 @@ export const EnterButton = styled.button`
   }
 
   @media (min-width: 320px) and (max-width: 767px) {
-    top: 220px;
-    left: 16px;
-    width: calc(50% - 22px);
-    height: 42px;
-    border-radius: 14px;
+    display: none;
   }
 `;
 
@@ -439,11 +437,7 @@ export const ClearButton = styled.button`
   }
 
   @media (min-width: 320px) and (max-width: 767px) {
-    top: 220px;
-    left: calc(50% + 6px);
-    width: calc(50% - 22px);
-    height: 42px;
-    border-radius: 14px;
+    display: none;
   }
 `;
 
@@ -466,11 +460,7 @@ export const TableHeader = styled.div`
   }
 
   @media (min-width: 320px) and (max-width: 767px) {
-    top: 284px;
-    left: 12px;
-    width: calc(100% - 24px);
-    height: 36px;
-    border-radius: 12px 12px 0 0;
+    display: none;
   }
 `;
 
@@ -479,7 +469,8 @@ export const TableRowsContainer = styled.div`
   top: 174px;
   left: 20px;
   width: 760px;
-  height: 360px;
+  height: 306px;
+  bottom: auto;
   overflow-y: auto;
   overflow-x: hidden;
 
@@ -510,10 +501,39 @@ export const TableRowsContainer = styled.div`
   }
 
   @media (min-width: 320px) and (max-width: 767px) {
-    top: 320px;
+    position: absolute;
+    top: 70px;
     left: 12px;
-    width: calc(100% - 24px);
-    height: 420px;
+    right: 12px;
+    bottom: 75px;
+    width: auto;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none;
+    &,
+    & * {
+      background-color: transparent !important;
+      box-shadow: none !important;
+    }
+    &::-webkit-scrollbar {
+      width: 3px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: #ff751d;
+      border-radius: 10px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background-color: transparent;
+    }
   }
 `;
 
@@ -605,9 +625,20 @@ export const TableRow = styled.div`
   }
 
   @media (min-width: 320px) and (max-width: 767px) {
+    position: relative;
+    display: flex;
+    flex: 0 0 34px;
     width: 100%;
-    height: 42px;
-    flex-basis: 42px;
+    height: 34px;
+    box-sizing: border-box;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none;
+
+    &:empty {
+      display: none;
+    }
   }
 `;
 
@@ -631,8 +662,8 @@ export const RowDate = styled.div`
   }
 
   @media (min-width: 320px) and (max-width: 767px) {
-    left: 8px;
-    width: 21%;
+    left: 4px;
+    width: 22%;
     font-size: 9px;
     letter-spacing: 0;
   }
@@ -718,8 +749,8 @@ export const RowAmount = styled.div`
   }
 
   @media (min-width: 320px) and (max-width: 767px) {
-    left: 67%;
-    width: 22%;
+    left: 66%;
+    width: 24%;
     font-size: 10px;
     letter-spacing: 0;
   }
@@ -740,7 +771,7 @@ export const RowDeleteIcon = styled.img`
 
   @media (min-width: 320px) and (max-width: 767px) {
     left: auto;
-    right: 7px;
+    right: 5px;
     width: 14px;
     height: 14px;
   }
@@ -843,8 +874,10 @@ export const BalanceLabel = styled.div`
   }
 
   @media (min-width: 320px) and (max-width: 767px) {
-    top: 58px;
-    left: calc(50% - 125px);
+    top: 43px;
+    left: 50%;
+    transform: translate(-50%, 55px);
+    white-space: nowrap;
   }
 `;
 
@@ -869,6 +902,12 @@ export const BalanceAmountButton = styled.input`
   letter-spacing: 0.24px;
   color: #000000;
   outline: none;
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    width: 105px;
+    height: 38px;
+    font-size: 10px;
+  }
 `;
 
 export const ConfirmBalanceButton = styled.button`
@@ -896,9 +935,10 @@ export const ConfirmBalanceButton = styled.button`
   }
 
   @media (min-width: 320px) and (max-width: 767px) {
-    top: 105px;
-    left: calc(50% - 62px);
-    width: 125px;
+    top: 67px;
+    left: calc(50% + 4px);
+    transform: translateY(60px);
+    width: 105px;
     height: 38px;
     font-size: 10px;
   }
@@ -926,13 +966,13 @@ export const GoToCalculationsText = styled.button`
   }
 
   @media (min-width: 320px) and (max-width: 767px) {
-    top: 151px;
-    left: 50%;
-    transform: translateX(-50%);
+    position: static;
+    transform: none;
     white-space: nowrap;
     font-size: 11px;
   }
 `;
+
 export const CalculationsIcon = styled.img`
   position: absolute;
   width: 14px;
@@ -946,11 +986,11 @@ export const CalculationsIcon = styled.img`
   }
 
   @media (min-width: 320px) and (max-width: 767px) {
-    top: 151px;
-    left: calc(50% + 83px);
+    position: static;
     width: 14px;
     height: 14px;
     display: block;
+    flex: 0 0 14px;
   }
 `;
 
@@ -983,9 +1023,7 @@ export const BalanceTooltip = styled.div`
   }
 
   @media (min-width: 320px) and (max-width: 767px) {
-    width: min(294px, calc(100vw - 40px));
-    padding: 20px;
-    border-radius: 20px;
+    display: none;
   }
 `;
 
@@ -1008,8 +1046,11 @@ export const BalanceFieldWrapper = styled.div`
   }
 
   @media (min-width: 320px) and (max-width: 767px) {
-    top: 45px;
-    left: calc(50% - 55px);
+    top: 67px;
+    left: calc(50% - 109px);
+    width: 105px;
+    height: 38px;
+    transform: translateY(60px);
   }
 `;
 
@@ -1025,6 +1066,12 @@ export const BalanceCurrency = styled.span`
   font-weight: 700;
   color: #000000;
   pointer-events: none;
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    right: 12px;
+    height: 38px;
+    font-size: 10px;
+  }
 `;
 
 export const TooltipMainText = styled.div`
@@ -1132,5 +1179,18 @@ export const CalculationsLink = styled.div`
       width: 14px;
       height: 14px;
     }
+  }
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    position: absolute;
+    top: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: max-content;
+    white-space: nowrap;
   }
 `;
