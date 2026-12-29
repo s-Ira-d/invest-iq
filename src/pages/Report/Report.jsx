@@ -57,7 +57,7 @@ import technologyIcon from "../../assets/tools.svg";
 import utilitiesIcon from "../../assets/invoice.svg";
 import sportIcon from "../../assets/clay.svg";
 import educationIcon from "../../assets/book.svg";
-import otherIcon from "../../assets/invoice.svg";
+import otherIcon from "../../assets/ufo.svg";
 import salaryIcon from "../../assets/salary_black.svg";
 import bonusIcon from "../../assets/salary2.svg";
 import giftsIcon from "../../assets/salary_black.svg";
