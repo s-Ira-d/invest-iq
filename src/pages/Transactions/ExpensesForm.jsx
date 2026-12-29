@@ -31,6 +31,7 @@ import {
   CategoryDropdown,
   CategoryOption,
 } from "./Transactions.styled";
+
 import { useState, useRef, useEffect } from "react";
 import calendar from "../../assets/calendar.svg";
 import calculator from "../../assets/calculator.svg";
@@ -64,18 +65,23 @@ const ExpensesForm = ({ balance, setBalance }) => {
   const [amount, setAmount] = useState("");
   const [description, setDescription] = useState("");
   const [selectedDate, setSelectedDate] = useState(getTodayDate);
+  const [isMobileFormOpen, setIsMobileFormOpen] = useState(false);
+
   const [expenses, setExpenses] = useState(() => {
     const savedExpenses = localStorage.getItem("expenses");
     return savedExpenses ? JSON.parse(savedExpenses) : [];
   });
+
   useEffect(() => {
     localStorage.setItem("expenses", JSON.stringify(expenses));
   }, [expenses]);
+
   const dateInputRef = useRef(null);
 
   const formattedDate = new Date(`${selectedDate}T00:00:00`).toLocaleDateString(
     "uk-UA",
   );
+
   const [selectedCategory, setSelectedCategory] = useState("");
   const [isCategoryOpen, setIsCategoryOpen] = useState(false);
 
@@ -83,12 +89,11 @@ const ExpensesForm = ({ balance, setBalance }) => {
 
   const monthlyExpenses = Array.from({ length: 6 }, (_, index) => {
     const date = new Date(today.getFullYear(), today.getMonth() - index, 1);
-
     const monthIndex = date.getMonth();
     const year = date.getFullYear();
 
     const total = expenses.reduce((sum, expense) => {
-      const [day, expenseMonth, expenseYear] = expense.date.split(".");
+      const [, expenseMonth, expenseYear] = expense.date.split(".");
 
       if (
         Number(expenseMonth) === monthIndex + 1 &&
@@ -124,6 +129,11 @@ const ExpensesForm = ({ balance, setBalance }) => {
     setIsCategoryOpen((prev) => !prev);
   };
 
+  const openDatePicker = () => {
+    setIsMobileFormOpen(true);
+    dateInputRef.current?.showPicker();
+  };
+
   const handleAddExpense = () => {
     const normalizedAmount = amount.trim().replace(",", ".");
 
@@ -146,9 +156,9 @@ const ExpensesForm = ({ balance, setBalance }) => {
     };
 
     setExpenses((prev) => [...prev, newExpense]);
+
     const currentBalance = Number(String(balance).trim().replace(",", "."));
     const updatedBalance = currentBalance - Number(normalizedAmount);
-
     const newBalance = updatedBalance.toFixed(2);
 
     setBalance(newBalance);
@@ -159,6 +169,7 @@ const ExpensesForm = ({ balance, setBalance }) => {
     setAmount("");
     setSelectedDate(getTodayDate());
     setIsCategoryOpen(false);
+    setIsMobileFormOpen(false);
   };
 
   const handleClear = () => {
@@ -168,13 +179,10 @@ const ExpensesForm = ({ balance, setBalance }) => {
   const handleDeleteExpense = (id) => {
     setExpenses((prev) => prev.filter((expense) => expense.id !== id));
   };
+
   return (
     <>
-      <DateIcon
-        src={calendar}
-        alt="календар"
-        onClick={() => dateInputRef.current?.showPicker()}
-      />
+      <DateIcon src={calendar} alt="календар" onClick={openDatePicker} />
 
       <DateText>{formattedDate}</DateText>
 
@@ -182,7 +190,10 @@ const ExpensesForm = ({ balance, setBalance }) => {
         ref={dateInputRef}
         type="date"
         value={selectedDate}
-        onChange={(e) => setSelectedDate(e.target.value)}
+        onChange={(e) => {
+          setSelectedDate(e.target.value);
+          setIsMobileFormOpen(true);
+        }}
         style={{
           position: "absolute",
           width: "1px",
@@ -192,25 +203,33 @@ const ExpensesForm = ({ balance, setBalance }) => {
         }}
       />
 
-      <FieldsContainer>
+      <FieldsContainer $mobileFormOpen={isMobileFormOpen}>
         <DescriptionField
+          className="mobile-description"
           type="text"
           placeholder="Опис товару"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
         />
-        <FirstDivider />
+
+        <FirstDivider className="mobile-first-divider" />
+
         <CategoryField
+          className="mobile-category"
           $selected={Boolean(selectedCategory)}
           onClick={toggleCategory}
         >
           {selectedCategory || "Категорія товару"}
         </CategoryField>
 
-        <CategoryArrow $open={isCategoryOpen} onClick={toggleCategory} />
+        <CategoryArrow
+          className="mobile-category-arrow"
+          $open={isCategoryOpen}
+          onClick={toggleCategory}
+        />
 
         {isCategoryOpen && (
-          <CategoryDropdown>
+          <CategoryDropdown className="mobile-category-dropdown">
             {categories.map((category) => (
               <CategoryOption
                 key={category}
@@ -224,19 +243,35 @@ const ExpensesForm = ({ balance, setBalance }) => {
             ))}
           </CategoryDropdown>
         )}
-        <SecondDivider />
+
+        <SecondDivider className="mobile-second-divider" />
+
         <AmountField
+          className="mobile-amount"
           type="text"
           inputMode="decimal"
           placeholder="0,00"
           value={amount}
           onChange={(e) => setAmount(e.target.value)}
         />
-        <CalculatorIcon src={calculator} alt="калькулятор" />
+
+        <CalculatorIcon
+          className="mobile-calculator"
+          src={calculator}
+          alt="калькулятор"
+        />
       </FieldsContainer>
 
-      <EnterButton onClick={handleAddExpense}>ВВЕСТИ</EnterButton>
-      <ClearButton onClick={handleClear}>ОЧИСТИТИ</ClearButton>
+      <EnterButton
+        $mobileFormOpen={isMobileFormOpen}
+        onClick={handleAddExpense}
+      >
+        ВВЕСТИ
+      </EnterButton>
+
+      <ClearButton $mobileFormOpen={isMobileFormOpen} onClick={handleClear}>
+        ОЧИСТИТИ
+      </ClearButton>
 
       <TableHeader>
         <DateTitle>ДАТА</DateTitle>
@@ -245,7 +280,7 @@ const ExpensesForm = ({ balance, setBalance }) => {
         <AmountTitle>СУМА</AmountTitle>
       </TableHeader>
 
-      <TableRowsContainer>
+      <TableRowsContainer $mobileFormOpen={isMobileFormOpen}>
         {Array.from({ length: Math.max(9, expenses.length) }).map(
           (_, index) => {
             const expense = expenses[index];
@@ -255,9 +290,7 @@ const ExpensesForm = ({ balance, setBalance }) => {
                 {expense && (
                   <>
                     <RowDate>{expense.date}</RowDate>
-
                     <RowDescription>{expense.description}</RowDescription>
-
                     <RowCategory>{expense.category}</RowCategory>
 
                     <RowAmount>

@@ -65,10 +65,13 @@ const IncomeForm = ({ balance, setBalance }) => {
   const [amount, setAmount] = useState("");
   const [description, setDescription] = useState("");
   const [selectedDate, setSelectedDate] = useState(getTodayDate);
+  const [isMobileFormOpen, setIsMobileFormOpen] = useState(false);
+
   const [incomes, setIncomes] = useState(() => {
     const savedIncomes = localStorage.getItem("incomes");
     return savedIncomes ? JSON.parse(savedIncomes) : [];
   });
+
   useEffect(() => {
     localStorage.setItem("incomes", JSON.stringify(incomes));
   }, [incomes]);
@@ -86,12 +89,11 @@ const IncomeForm = ({ balance, setBalance }) => {
 
   const monthlyIncomes = Array.from({ length: 6 }, (_, index) => {
     const date = new Date(today.getFullYear(), today.getMonth() - index, 1);
-
     const monthIndex = date.getMonth();
     const year = date.getFullYear();
 
     const total = incomes.reduce((sum, income) => {
-      const [day, incomeMonth, incomeYear] = income.date.split(".");
+      const [, incomeMonth, incomeYear] = income.date.split(".");
 
       if (
         Number(incomeMonth) === monthIndex + 1 &&
@@ -122,6 +124,11 @@ const IncomeForm = ({ balance, setBalance }) => {
     setIsCategoryOpen((prev) => !prev);
   };
 
+  const openDatePicker = () => {
+    setIsMobileFormOpen(true);
+    dateInputRef.current?.showPicker();
+  };
+
   const handleAddIncome = () => {
     const normalizedAmount = amount.trim().replace(",", ".");
 
@@ -146,7 +153,6 @@ const IncomeForm = ({ balance, setBalance }) => {
     setIncomes((prev) => [...prev, newIncome]);
 
     const currentBalance = Number(String(balance).trim().replace(",", "."));
-
     const updatedBalance = currentBalance + Number(normalizedAmount);
     const newBalance = updatedBalance.toFixed(2);
 
@@ -158,6 +164,7 @@ const IncomeForm = ({ balance, setBalance }) => {
     setAmount("");
     setSelectedDate(getTodayDate());
     setIsCategoryOpen(false);
+    setIsMobileFormOpen(false);
   };
 
   const handleClear = () => {
@@ -170,11 +177,7 @@ const IncomeForm = ({ balance, setBalance }) => {
 
   return (
     <>
-      <DateIcon
-        src={calendar}
-        alt="календар"
-        onClick={() => dateInputRef.current?.showPicker()}
-      />
+      <DateIcon src={calendar} alt="календар" onClick={openDatePicker} />
 
       <DateText>{formattedDate}</DateText>
 
@@ -182,7 +185,10 @@ const IncomeForm = ({ balance, setBalance }) => {
         ref={dateInputRef}
         type="date"
         value={selectedDate}
-        onChange={(e) => setSelectedDate(e.target.value)}
+        onChange={(e) => {
+          setSelectedDate(e.target.value);
+          setIsMobileFormOpen(true);
+        }}
         style={{
           position: "absolute",
           width: "1px",
@@ -192,27 +198,33 @@ const IncomeForm = ({ balance, setBalance }) => {
         }}
       />
 
-      <FieldsContainer>
+      <FieldsContainer $mobileFormOpen={isMobileFormOpen}>
         <DescriptionField
+          className="mobile-description"
           type="text"
           placeholder="Опис прибутку"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
         />
 
-        <FirstDivider />
+        <FirstDivider className="mobile-first-divider" />
 
         <CategoryField
+          className="mobile-category"
           $selected={Boolean(selectedCategory)}
           onClick={toggleCategory}
         >
           {selectedCategory || "Категорія прибутку"}
         </CategoryField>
 
-        <CategoryArrow $open={isCategoryOpen} onClick={toggleCategory} />
+        <CategoryArrow
+          className="mobile-category-arrow"
+          $open={isCategoryOpen}
+          onClick={toggleCategory}
+        />
 
         {isCategoryOpen && (
-          <CategoryDropdown>
+          <CategoryDropdown className="mobile-category-dropdown">
             {categories.map((category) => (
               <CategoryOption
                 key={category}
@@ -227,9 +239,10 @@ const IncomeForm = ({ balance, setBalance }) => {
           </CategoryDropdown>
         )}
 
-        <SecondDivider />
+        <SecondDivider className="mobile-second-divider" />
 
         <AmountField
+          className="mobile-amount"
           type="text"
           inputMode="decimal"
           placeholder="0,00"
@@ -237,12 +250,20 @@ const IncomeForm = ({ balance, setBalance }) => {
           onChange={(e) => setAmount(e.target.value)}
         />
 
-        <CalculatorIcon src={calculator} alt="калькулятор" />
+        <CalculatorIcon
+          className="mobile-calculator"
+          src={calculator}
+          alt="калькулятор"
+        />
       </FieldsContainer>
 
-      <EnterButton onClick={handleAddIncome}>ВВЕСТИ</EnterButton>
+      <EnterButton $mobileFormOpen={isMobileFormOpen} onClick={handleAddIncome}>
+        ВВЕСТИ
+      </EnterButton>
 
-      <ClearButton onClick={handleClear}>ОЧИСТИТИ</ClearButton>
+      <ClearButton $mobileFormOpen={isMobileFormOpen} onClick={handleClear}>
+        ОЧИСТИТИ
+      </ClearButton>
 
       <TableHeader>
         <DateTitle>ДАТА</DateTitle>
@@ -251,7 +272,7 @@ const IncomeForm = ({ balance, setBalance }) => {
         <AmountTitle>СУМА</AmountTitle>
       </TableHeader>
 
-      <TableRowsContainer>
+      <TableRowsContainer $mobileFormOpen={isMobileFormOpen}>
         {Array.from({ length: Math.max(9, incomes.length) }).map((_, index) => {
           const income = incomes[index];
 
@@ -260,9 +281,7 @@ const IncomeForm = ({ balance, setBalance }) => {
               {income && (
                 <>
                   <RowDate>{income.date}</RowDate>
-
                   <RowDescription>{income.description}</RowDescription>
-
                   <RowCategory>{income.category}</RowCategory>
 
                   <IncomeRowAmount>

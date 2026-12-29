@@ -23,7 +23,7 @@ export const TransactionsCard = styled.div`
   border-radius: 0 30px 30px 30px;
   background-color: #ffffff;
   box-shadow: 0px 10px 60px 0px #aab2c533;
-  overflow: hidden;
+  overflow: visible;
   @media (min-width: 768px) and (max-width: 1024px) {
     width: calc(100% - 40px);
   }
@@ -149,7 +149,73 @@ export const FieldsContainer = styled.div`
   }
 
   @media (min-width: 320px) and (max-width: 767px) {
-    display: none;
+    display: ${({ $mobileFormOpen }) => ($mobileFormOpen ? "block" : "none")};
+    top: 70px;
+    left: 12px;
+    width: calc(100% - 24px);
+    height: 132px;
+    border: none;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0px 4px 15px #aab2c533;
+    overflow: visible;
+
+    .mobile-description {
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 42px;
+      padding: 0 14px;
+    }
+
+    .mobile-category {
+      top: 44px;
+      left: 0;
+      width: 100%;
+      height: 42px;
+      padding: 0 14px;
+    }
+
+    .mobile-amount {
+      top: 88px;
+      left: 0;
+      width: 100%;
+      height: 42px;
+      padding: 0 42px 0 14px;
+    }
+
+    .mobile-category-arrow {
+      top: 65px;
+      left: auto;
+      right: 16px;
+    }
+
+    .mobile-calculator {
+      top: 99px;
+      left: auto;
+      right: 12px;
+    }
+
+    .mobile-first-divider {
+      top: 42px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+    }
+
+    .mobile-second-divider {
+      top: 86px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+    }
+
+    .mobile-category-dropdown {
+      top: 86px;
+      left: 0;
+      width: 100%;
+      max-height: 180px;
+    }
   }
 `;
 
@@ -410,7 +476,12 @@ export const EnterButton = styled.button`
   }
 
   @media (min-width: 320px) and (max-width: 767px) {
-    display: none;
+    display: ${({ $mobileFormOpen }) => ($mobileFormOpen ? "block" : "none")};
+    top: 220px;
+    left: 12px;
+    width: calc(50% - 18px);
+    height: 42px;
+    border-radius: 14px;
   }
 `;
 
@@ -437,7 +508,12 @@ export const ClearButton = styled.button`
   }
 
   @media (min-width: 320px) and (max-width: 767px) {
-    display: none;
+    display: ${({ $mobileFormOpen }) => ($mobileFormOpen ? "block" : "none")};
+    top: 220px;
+    left: calc(50% + 6px);
+    width: calc(50% - 18px);
+    height: 42px;
+    border-radius: 14px;
   }
 `;
 
@@ -499,32 +575,36 @@ export const TableRowsContainer = styled.div`
     top: 188px;
     width: calc(100% - 40px);
   }
+@media (min-width: 320px) and (max-width: 767px) {
+  display: ${({ $mobileFormOpen }) => ($mobileFormOpen ? "none" : "flex")};
+  position: absolute;
+  top: 70px;
+  left: 12px;
+  right: 12px;
+  bottom: auto;
+  width: auto;
+  height: 306px;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none;
 
-  @media (min-width: 320px) and (max-width: 767px) {
-    position: absolute;
-    top: 70px;
-    left: 12px;
-    right: 12px;
-    bottom: 75px;
-    width: auto;
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    overflow-y: auto;
-    overflow-x: hidden;
-    background: transparent !important;
-    background-color: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    outline: none;
-    &,
-    & * {
-      background-color: transparent !important;
-      box-shadow: none !important;
-    }
-    &::-webkit-scrollbar {
-      width: 3px;
-    }
+  &::-webkit-scrollbar {
+    width: 3px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: #ff751d;
+    border-radius: 10px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
+}
 
     &::-webkit-scrollbar-thumb {
       background-color: #ff751d;
@@ -663,7 +743,9 @@ export const RowDate = styled.div`
 
   @media (min-width: 320px) and (max-width: 767px) {
     left: 4px;
-    width: 22%;
+    top: 17px;
+    width: 70px;
+    height: 15px;
     font-size: 9px;
     letter-spacing: 0;
   }
@@ -692,12 +774,14 @@ export const RowDescription = styled.div`
   }
 
   @media (min-width: 320px) and (max-width: 767px) {
-    left: 25%;
-    width: 39%;
+    left: 4px;
+    top: 0;
+    width: 58%;
+    height: 18px;
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0;
   }
 `;
@@ -725,7 +809,16 @@ export const RowCategory = styled.div`
   }
 
   @media (min-width: 320px) and (max-width: 767px) {
-    display: none;
+    display: flex;
+    left: 78px;
+    top: 17px;
+    width: 48%;
+    height: 15px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 9px;
+    letter-spacing: 0;
   }
 `;
 
@@ -750,7 +843,9 @@ export const RowAmount = styled.div`
 
   @media (min-width: 320px) and (max-width: 767px) {
     left: 66%;
-    width: 24%;
+    top: 0;
+    width: 25%;
+    height: 34px;
     font-size: 10px;
     letter-spacing: 0;
   }
