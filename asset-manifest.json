@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/invest-iq/static/css/main.0e4ba9e8.css",
-    "main.js": "/invest-iq/static/js/main.dfed3752.js",
+    "main.js": "/invest-iq/static/js/main.9bab72b8.js",
     "static/media/products_black.svg": "/invest-iq/static/media/products_black.f9199b2f831d51c0bc97c701e7378150.svg",
     "static/media/salary2.svg": "/invest-iq/static/media/salary2.cac9b098125bedde2334c8dc88ac730a.svg",
     "static/media/background3.svg": "/invest-iq/static/media/background3.ceec80fcf8d2ad6fd0d23ea7ed6fcc6a.svg",
@@ -11,6 +11,7 @@
     "static/media/hands.svg": "/invest-iq/static/media/hands.df2d55910603a729f966956f3f7c332f.svg",
     "static/media/invoice.svg": "/invest-iq/static/media/invoice.cdf7381937c15ad184248ddce7766f17.svg",
     "static/media/calendar.svg": "/invest-iq/static/media/calendar.d58d6bfbc2c68ee135620551a62695bf.svg",
+    "static/media/ufo.svg": "/invest-iq/static/media/ufo.b68eef1b7a483bc1b7e79625bc53a8b7.svg",
     "static/media/couch.svg": "/invest-iq/static/media/couch.4cb962eebcc2ca8378b86b1c04c9ab69.svg",
     "static/media/salary_black.svg": "/invest-iq/static/media/salary_black.1218539c06777db218230dd2f16d2c0e.svg",
     "static/media/car.svg": "/invest-iq/static/media/car.f955ba480e6211d70e1715176dfa83c2.svg",
@@ -26,10 +27,10 @@
     "static/media/logout.svg": "/invest-iq/static/media/logout.6d6588ab9af89cd01716c2cc211a1948.svg",
     "static/media/grafic.svg": "/invest-iq/static/media/grafic.e2a18d7acd959a292bd561ac18aa0983.svg",
     "main.0e4ba9e8.css.map": "/invest-iq/static/css/main.0e4ba9e8.css.map",
-    "main.dfed3752.js.map": "/invest-iq/static/js/main.dfed3752.js.map"
+    "main.9bab72b8.js.map": "/invest-iq/static/js/main.9bab72b8.js.map"
   },
   "entrypoints": [
     "static/css/main.0e4ba9e8.css",
-    "static/js/main.dfed3752.js"
+    "static/js/main.9bab72b8.js"
   ]
 }
