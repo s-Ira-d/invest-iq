@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Header from "../../components/Header/Header";
-import { HomeContainer, HeroSection } from "../Home/Home.styled";
+import { HomeContainer } from "../Home/Home.styled";
 import {
+  ReportHeroSection,
   ReportImages,
   HeroImage,
   BackArrow,
@@ -189,10 +190,11 @@ const Report = () => {
     return Math.max((Number(amount) / maxChartAmount) * 230, 3);
   };
 
-  const maxAmount = Math.max(
-    ...categoryTotals.map((category) => category.amount),
-    0,
-  );
+  const getChartBarWidth = (amount) => {
+    if (maxChartAmount === 0) return 8;
+
+    return Math.max((Number(amount) / maxChartAmount) * 100, 8);
+  };
 
   const handleBalanceConfirm = () => {
     const value = balance.trim().replace(",", ".");
@@ -223,12 +225,13 @@ const Report = () => {
       prev === categoryName ? null : categoryName,
     );
   };
+
   return (
     <>
       <HomeContainer>
         <Header />
 
-        <HeroSection>
+        <ReportHeroSection>
           <ReportContent>
             <ReportTopSection>
               <BackButton onClick={() => navigate("/transactions")}>
@@ -343,6 +346,7 @@ const Report = () => {
                 ))}
               </CategoryGrid>
             </ReportCategories>
+
             {selectedCategory && (
               <ReportChart>
                 <ChartArea>
@@ -356,35 +360,34 @@ const Report = () => {
                     ))}
                   </ChartGridLines>
 
-                  <ChartBars
-                    style={{
-                      minWidth: `${Math.max(chartItems.length * 65, 0)}px`,
-                    }}
-                  >
+                  <ChartBars $minWidth={Math.max(chartItems.length * 65, 0)}>
                     {chartItems.length > 0 ? (
                       chartItems.map((item, index) => {
                         const barHeight = getChartBarHeight(item.amount);
+                        const barWidth = getChartBarWidth(item.amount);
 
                         return (
                           <ChartBarItem key={item.id || index}>
-                            <ChartAmount $height={barHeight}>
-                              {formatAmount(Number(item.amount))} грн
-                            </ChartAmount>
-
-                            <ChartBar
-                              $height={barHeight}
-                              $orange={index % 3 === 0}
-                            />
-
                             <ChartDescription>
                               {item.description}
                             </ChartDescription>
+
+                            <ChartBar
+                              $height={barHeight}
+                              $width={barWidth}
+                              $orange={index % 3 === 0}
+                            />
+
+                            <ChartAmount $height={barHeight}>
+                              {formatAmount(Number(item.amount))} грн
+                            </ChartAmount>
                           </ChartBarItem>
                         );
                       })
                     ) : (
                       <ChartBarItem>
-                        <ChartBar $height={3} $orange />
+                        <ChartDescription>Немає даних</ChartDescription>
+                        <ChartBar $height={3} $width={8} $orange />
                       </ChartBarItem>
                     )}
                   </ChartBars>
@@ -392,7 +395,8 @@ const Report = () => {
               </ReportChart>
             )}
           </ReportContent>
-        </HeroSection>
+        </ReportHeroSection>
+
         <ReportImages>
           <HeroImage src={image1} alt="" $top={146.32} $left={10} $rotate={0} />
 
